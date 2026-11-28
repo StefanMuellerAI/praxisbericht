@@ -83,10 +83,11 @@ strong, b { font-weight: 700; }
 .vorbem .text { width: 126mm; font-size: 10pt; line-height: 15pt; }
 .text p, .absatz p { margin: 0 0 0.83em; hyphens: manual; }
 .text p:last-child, .absatz p:last-child { margin-bottom: 0; }
-.text ul { margin: 0 0 0.83em; padding: 0; list-style: none; }
-.text p + ul { margin-top: -0.5em; }
-.text li { position: relative; padding-left: 4.2mm; }
-.text li::before { content: "–"; position: absolute; left: 0; color: var(--pink); font-weight: 700; }
+.text ul, .absatz ul { margin: 0 0 0.83em; padding: 0; list-style: none; }
+.text p + ul, .absatz p + ul { margin-top: -0.5em; }
+.text ul:last-child, .absatz ul:last-child { margin-bottom: 0; }
+.text li, .absatz li { position: relative; padding-left: 4.2mm; hyphens: manual; }
+.text li::before, .absatz li::before { content: "–"; position: absolute; left: 0; color: var(--pink); font-weight: 700; }
 .vorbem .randtermin { position: absolute; left: 22mm; bottom: 30mm; width: 32mm; box-sizing: border-box; background: var(--k6); padding: 3mm; }
 .randtermin .qr { width: 26mm; height: 26mm; background: var(--weiss); box-sizing: border-box; padding: 2.2mm; }
 .randtermin .rt1 { font-weight: 700; font-size: 7.4pt; line-height: 1.3; margin-top: 2.4mm; }
@@ -147,6 +148,8 @@ strong, b { font-weight: 700; }
 .auftakt .h1w { position: absolute; left: 22mm; top: 86mm; width: 166mm; }
 .auftakt h1 { font-family: "Bree"; font-size: 42pt; line-height: 1.12; text-transform: uppercase; }
 .auftakt h1.lang { font-size: 36pt; line-height: 1.165; }
+.auftakt .alead { margin-top: 11mm; width: 150mm; font-family: "Bree"; font-size: 17pt; line-height: 1.47; }
+.auftakt .alead p + p { margin-top: 0.5em; }
 .auftakt .blick-lab { position: absolute; left: 22mm; top: 141.32mm; font-size: 7.2pt; line-height: 1; color: var(--pink); }
 .auftakt.gelb .blick-lab { color: var(--k100); }
 .auftakt .dia { position: absolute; left: 22mm; top: 148.64mm; width: 166mm; font-size: 10.6pt; line-height: 1.34; font-weight: 600; }
@@ -334,3 +337,11 @@ strong, b { font-weight: 700; }
 .bildtermin .qr { width: 40mm; height: 40mm; background: var(--weiss); box-sizing: border-box; padding: 3.9mm; flex: none; }
 .thema .zbox.gross .vt { width: 76mm; }
 .thema .zbox.gross .sp.r .vt { width: 60mm; }
+
+/* ---------- Kapitel-Textseite: kleinere Schriftgrade, die der Build automatisch wählt, wenn der Text in 11,3 pt nicht passt ---------- */
+.textseite.mittel .absatz { font-size: 10.6pt; line-height: 16.2pt; }
+.textseite.mittel .absch .lab { padding-top: 2.9pt; }
+.textseite.kompakt .absatz { font-size: 10pt; line-height: 15pt; }
+.textseite.kompakt .absch .lab { padding-top: 2.2pt; }
+.textseite.kompakt .lead { margin-bottom: 22pt; }
+.textseite.kompakt .absch + .absch { margin-top: 5mm; }

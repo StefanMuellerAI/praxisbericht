@@ -279,7 +279,7 @@ def zitat(s):
     return "„" + s + "“"
 
 
-def fluss(folge, fn=None):
+def fluss(folge, fn=None, absatz=None):
     """Absätze und Aufzählungen in der Reihenfolge der Datei. Angaben („- Schlüssel: Wert“) am Anfang werden übersprungen;
     ein Listenpunkt mit Doppelpunkt, der erst nach dem Text kommt, gilt als normaler Aufzählungspunkt."""
     fn = fn or spaltentext
@@ -293,7 +293,7 @@ def fluss(folge, fn=None):
             out += "<ul>" + "".join(liste) + "</ul>"
             liste = []
         if e[0] == "p":
-            out += f"<p>{fn(e[1])}</p>"
+            out += (absatz(e[1]) if absatz else None) or f"<p>{fn(e[1])}</p>"
             begonnen = True
     return out
 
@@ -616,16 +616,15 @@ for _name in KETTEN:
 
 
 def abschnitt(t, art, n, doc, ctx, zusatz=""):
-    """Abschnitt mit Randtitel links und Text rechts. Ein Absatz „PLATZHALTER: …“ wird zum gestrichelten Kasten."""
-    inhalt = ""
-    for a in t.absaetze:
-        if a.upper().startswith("PLATZHALTER:"):
-            inhalt += (f'<div class="platzhalter"><div class="pl sperr">Platzhalter</div>'
-                       f'<div class="pt">{fliess(a.split(":", 1)[1].strip())}</div></div>')
-            ctx["platzhalter"].append(f"Seite {n} ({doc.datei}), Abschnitt „{t.titel}“")
-        else:
-            inhalt += f"<p>{spaltentext(a)}</p>"
-    return f'<div class="absch {art}"><div class="lab sperr">{esc(t.titel)}</div><div class="absatz">{inhalt}{zusatz}</div></div>'
+    """Abschnitt mit Randtitel links und Text rechts (Absätze und Aufzählungen). Ein Absatz „PLATZHALTER: …“ wird zum gestrichelten Kasten."""
+    def platzhalter(a):
+        if not a.upper().startswith("PLATZHALTER:"):
+            return None
+        ctx["platzhalter"].append(f"Seite {n} ({doc.datei}), Abschnitt „{t.titel}“")
+        return (f'<div class="platzhalter"><div class="pl sperr">Platzhalter</div>'
+                f'<div class="pt">{fliess(a.split(":", 1)[1].strip())}</div></div>')
+    return (f'<div class="absch {art}"><div class="lab sperr">{esc(t.titel)}</div>'
+            f'<div class="absatz">{fluss(t.folge, absatz=platzhalter)}{zusatz}</div></div>')
 
 
 def art(i):
@@ -654,6 +653,9 @@ def g_abstand(t, n):
 GRAFIKEN["abstand"] = g_abstand
 
 
+STUFEN = [("", "11,3 pt"), ("mittel", "10,6 pt"), ("kompakt", "10 pt")]     # Schriftgrade der Kapitel-Textseite, je nach Textmenge
+
+
 def v_kapitel(doc, ctx):
     nummer = doc.kv.get("nummer", "")
     gelb = norm(doc.kv.get("farbe", "")) == "gelb"
@@ -664,6 +666,9 @@ def v_kapitel(doc, ctx):
     termin = doc.teil("termin")
     rest = [t for t in doc.teile if t not in (blick, zit, einstieg, check, termin)]
     lesezeichen = (f"{nummer} · " if nummer else "") + doc.titel
+    # Einstieg auf der Auftaktseite (links unter der Überschrift) oder auf der Textseite: Vorgabe aus 00_Allgemein.md, je Kapitel überschreibbar
+    einstieg_links = norm(doc.kv.get("einstieg", ctx["kapitel_einstieg"])) in ("auftaktseite", "links")
+    zustand = {}
 
     def auftakt(n, fit):
         dia = ""
@@ -680,29 +685,35 @@ def v_kapitel(doc, ctx):
         z = ""
         if zit and zit.absaetze:
             z = f'<div class="zitat" id="m{n}-zitat">{fliess(klebe(zitat(" ".join(zit.absaetze))))}</div>'
+        links = ""
+        if einstieg and einstieg_links:
+            links = f'<div class="alead">{absaetze(einstieg.absaetze, lambda a: fliess(klebe(a)))}</div>{messpunkt(n, "lead")}'
         wort = "" if nummer.isdigit() else " wort"
         dach = doc.kv.get("dachzeile", ctx["kapitel_dachzeile"] if nummer.isdigit() else "")
         kdach = f'<div class="kdach{wort}">{esc(dach)}</div>' if dach else ""
         return seite(n, "auftakt " + ("gelb" if gelb else "dunkel"), f'''
 {kdach}<div class="num{wort}">{esc(nummer)}</div>
-<div class="h1w"><h1 class="{"lang" if fit.get("lang") else ""}">{esc(doc.titel)}</h1>{messpunkt(n, "h1")}</div>
+<div class="h1w"><h1 class="{"lang" if fit.get("lang") else ""}">{esc(doc.titel)}</h1>{messpunkt(n, "h1")}{links}</div>
 {dia}{z}
 {fuss(ctx, n, nur_nr=True)}''', lesezeichen)
 
-    def auftakt_fit(n, mp):
+    def auftakt_fit(n, mp, bisher):
         hoehe = mp.get("h1", 86) - 86
-        return {"lang": hoehe > 2.5 * 16.6}          # mehr als zwei Zeilen in 42 pt -> 36 pt
+        return {"lang": bool(bisher.get("lang")) or hoehe > 2.5 * 16.6}          # mehr als zwei Zeilen in 42 pt -> 36 pt
 
     def auftakt_pruefe(n, mp):
         if mp.get("h1", 0) - 86 > 3.2 * 14.8:
             warne(f"Seite {n} ({doc.datei}): Die Überschrift braucht mehr als drei Zeilen. Bitte kürzen.")
+        if mp.get("lead") and mp.get("zitat") and mp["lead"] + 8 > mp["zitat"]:
+            warne(f"Seite {n} ({doc.datei}): Einstieg und Zitat kommen sich zu nahe (Einstieg endet bei {mp['lead']:.0f} mm, "
+                  f"Zitat beginnt bei {mp['zitat']:.0f} mm). Einstieg oder Zitat kürzen.")
         if mp.get("dia") and mp.get("zitat") and mp["dia"] + 5 > mp["zitat"]:
             warne(f"Seite {n} ({doc.datei}): Grafik und Zitat kommen sich zu nahe (Grafik endet bei {mp['dia']:.0f} mm, "
                   f"Zitat beginnt bei {mp['zitat']:.0f} mm). Zitat oder Bildunterschrift kürzen.")
 
     def textseite(n, fit):
         lead = ""
-        if einstieg:
+        if einstieg and not einstieg_links:
             lead = f'<div class="lead">{absaetze(einstieg.absaetze, lambda a: fliess(klebe(a)))}</div>'
         abschnitte = ""
         for i, teil in enumerate(rest):
@@ -719,7 +730,7 @@ def v_kapitel(doc, ctx):
         if fit.get("linien", 0) >= 2:
             notizen = (f'<div class="notizen" id="m{n}-notiz" style="bottom:{297 - fit["unten"]:.2f}mm">'
                        f'<div class="lab sperr">{esc(ctx["notizfeld"])}</div><div class="linien">{"<i></i>" * fit["linien"]}</div></div>')
-        return seite(n, "textseite", f'''
+        return seite(n, "textseite " + STUFEN[fit.get("stufe", 0)][0], f'''
 {kopf(ctx, nummer)}
 <div class="satz">{lead}{abschnitte}{messpunkt(n, "ende")}</div>
 {notizen}{selbstcheck}
@@ -729,12 +740,19 @@ def v_kapitel(doc, ctx):
         """Unterkante für Text und Notizfeld: der Satzspiegel, oder 6 mm über dem Selbstcheck."""
         return mp["check"] - 6 if "check" in mp else SATZSPIEGEL_UNTEN
 
-    def text_fit(n, mp):
+    def text_fit(n, mp, bisher):
+        stufe = bisher.get("stufe", 0)
+        if mp.get("ende", 0) > unten(mp) + 0.5 and stufe < len(STUFEN) - 1:
+            return {"stufe": stufe + 1, "linien": 0, "unten": unten(mp)}        # passt nicht: nächstkleinerer Schriftgrad
+        zustand["stufe"] = stufe
         frei = unten(mp) - NOTIZ_ABSTAND - mp.get("ende", 0) - 10.41       # 10,41 mm = Kopf des Notizfelds mit erster Linie
-        return {"linien": max(0, min(NOTIZ_MAX, math.floor(frei / 9.657) + 1)) if ctx["notizfeld"] else 0, "unten": unten(mp)}
+        return {"stufe": stufe, "unten": unten(mp),
+                "linien": max(0, min(NOTIZ_MAX, math.floor(frei / 9.657) + 1)) if ctx["notizfeld"] else 0}
 
     def text_pruefe(n, mp):
         ende, grenze = mp.get("ende", 0), unten(mp)
+        if zustand.get("stufe"):
+            ctx["hinweise"].append(f"Seite {n} ({doc.datei}): Der Text ist für 11,3 pt zu lang und deshalb in {STUFEN[zustand['stufe']][1]} gesetzt.")
         if ende > grenze + 0.5:
             warne(f"Seite {n} ({doc.datei}): Der Text reicht bis {ende:.0f} mm, Platz ist bis {grenze:.0f} mm. "
                   f"Bitte um etwa {ende - grenze:.0f} mm kürzen.")
@@ -1130,7 +1148,7 @@ def baue(modus, dateien, zielordner):
     warnungen.clear()
     docs = [lies_md(p) for p in dateien]
     ctx = dict(kopfzeile="", fusszeile="", pdf_titel="Praxisbericht", pdf_autor="", notizfeld="Notizen", kreuztext="Trifft auf uns zu",
-               kapitel_dachzeile="",
+               kapitel_dachzeile="", kapitel_einstieg="textseite",
                platzhalter=[], hinweise=[])
     entwuerfe = [f"{doc.datei}: {e}" for doc in docs for e in doc.entwuerfe]
     seiten = []
@@ -1145,6 +1163,7 @@ def baue(modus, dateien, zielordner):
             ctx["notizfeld"] = doc.kv.get("notizfeld", "Notizen")
             ctx["kreuztext"] = doc.kv.get("selbstcheck-kästchen", ctx["kreuztext"])
             ctx["kapitel_dachzeile"] = doc.kv.get("kapitel-dachzeile", "")
+            ctx["kapitel_einstieg"] = doc.kv.get("kapitel-einstieg", "Textseite")
             if norm(ctx["notizfeld"]) in ("aus", "nein", "ohne", "-"):
                 ctx["notizfeld"] = ""
         elif vorlage in VORLAGEN:
@@ -1156,13 +1175,16 @@ def baue(modus, dateien, zielordner):
 
     with tempfile.TemporaryDirectory() as tmp:
         BILDCACHE = Path(tmp)
-        # 1. Lauf: messen
-        _, punkte = rendere(seiten, ctx, {})
-        fits = {n: s["fit"](n, punkte.get(n, {})) for n, s in enumerate(seiten, 1) if s.get("fit")}
-        warnungen.clear()
-        ctx["hinweise"] = []
-        # 2. Lauf: endgültig setzen
-        doc, punkte = rendere(seiten, ctx, fits)
+        # Rendern, messen, anpassen (Notizlinien, Titelgröße, Schriftgrad) – so oft, bis sich nichts mehr ändert
+        fits = {}
+        for _ in range(6):
+            warnungen.clear()
+            ctx["hinweise"] = []
+            doc, punkte = rendere(seiten, ctx, fits)
+            neu = {n: s["fit"](n, punkte.get(n, {}), fits.get(n, {})) for n, s in enumerate(seiten, 1) if s.get("fit")}
+            if neu == fits:
+                break
+            fits = neu
         for n, s in enumerate(seiten, 1):
             if s.get("pruefe"):
                 s["pruefe"](n, punkte.get(n, {}))

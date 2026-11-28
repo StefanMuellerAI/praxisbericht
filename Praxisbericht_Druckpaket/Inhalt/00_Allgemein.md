@@ -7,4 +7,5 @@
 - Fußzeile: StefanAI Solutions GmbH
 - PDF-Titel: 9 hässliche Wahrheiten aus drei Jahren KI-Beratung und Schulung
 - Kapitel-Dachzeile: Hässliche Wahrheit
+- Kapitel-Einstieg: Auftaktseite
 - PDF-Autor: Stefan Müller, StefanAI Solutions GmbH

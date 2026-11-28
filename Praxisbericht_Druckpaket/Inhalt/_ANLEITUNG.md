@@ -15,7 +15,7 @@ Diese Datei wird nicht gedruckt (alles, was mit `_` beginnt, überspringt der Bu
 
 | Datei | Seite |
 |---|---|
-| `00_Allgemein.md` | keine eigene Seite: Kopfzeile, Fußzeile, PDF-Titel, Dachzeile der Kapitel |
+| `00_Allgemein.md` | keine eigene Seite: Kopfzeile, Fußzeile, PDF-Titel, Dachzeile und Platz des Einstiegs der Kapitel |
 | `01_Titelseite.md` | 1 |
 | `02_Vorbemerkung.md` | 2 |
 | `03_Bildseite-Zitat.md` | 3 (Foto mit Zitat, direkt neben der Vorbemerkung) |
@@ -38,7 +38,7 @@ Die Reihenfolge im Heft folgt der Nummer am Anfang des Dateinamens.
 
 - **Absatz:** Leerzeile dazwischen. Ein einfacher Zeilenumbruch (Enter) ergibt auch im Druck eine neue Zeile.
 - **Fett:** `**so**`.
-- **Aufzählung:** Zeilen, die mit `- ` beginnen, werden im Fließtext zu Aufzählungspunkten (Vorbemerkung, Abschlussseite).
+- **Aufzählung:** Zeilen, die mit `- ` beginnen, werden im Fließtext zu Aufzählungspunkten (Vorbemerkung, Kapiteltexte, Abschlussseite).
 - **Zeilen mit `- Schlüssel: Wert`:** nur den Text hinter dem Doppelpunkt ändern, den Schlüssel stehen lassen.
 - **Überschriften mit `##`** sind feste Bausteine der Vorlage (z. B. `## Zitat`, `## Einstieg`, `## Auf einen Blick`). Bitte nicht umbenennen, nur den Text darunter ändern.
 - **In Kapiteln** wird jede `##`-Überschrift nach `## Einstieg` zu einem Abschnitt mit Randtitel. „Die unbequeme Wahrheit“ erscheint pink, „Die Lösung“ petrol, alles andere neutral (wie „Positiver Nebeneffekt“ im Bonus-Kapitel). Sie können Abschnitte ergänzen oder weglassen.
@@ -55,6 +55,8 @@ Die Reihenfolge im Heft folgt der Nummer am Anfang des Dateinamens.
 - Über der Kapitelnummer steht „Hässliche Wahrheit“. Den Wortlaut ändern Sie in `00_Allgemein.md` in der Zeile `Kapitel-Dachzeile`.
 - Zitate bekommen ihre Anführungszeichen automatisch.
 - Zu lange Kapitelüberschriften werden eine Stufe kleiner gesetzt.
+- Ist ein Kapiteltext für die Textseite zu lang, wird er von selbst etwas kleiner gesetzt (10,6 pt, notfalls 10 pt statt 11,3 pt). Der Baubericht nennt die Seite.
+- Der Einstieg jedes Kapitels steht links auf der dunklen Seite unter der Überschrift, der übrige Text rechts. Das legt die Zeile `Kapitel-Einstieg: Auftaktseite` in `00_Allgemein.md` fest; mit `Textseite` stünde er wieder rechts über dem Text. Ein einzelnes Kapitel kann mit `- Einstieg: Textseite` abweichen.
 - Das Notizfeld auf den Textseiten füllt den freien Platz (höchstens sechs Linien) und entfällt, wenn kein Platz bleibt.
 - Die letzten zwei Wörter von Einstieg und Zitat bleiben zusammen, damit kein einzelnes Wort allein in der letzten Zeile steht.
 - QR-Codes entstehen aus der Zeile `Adresse` im Baustein `## Termin`.
