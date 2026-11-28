@@ -13,7 +13,7 @@ Bremsen ist keine Option, die Ihnen zur Verfügung steht.
 
 Viele unserer Kunden sehen die KI-Entwicklung mit Skepsis und würden sie am liebsten etwas bremsen. Nach allem, was Sie bis hierher gelesen haben, ist das eine nachvollziehbare Haltung.
 
-## Die unbequeme Wahrheit
+## Die hässliche Wahrheit
 
 Bremsen ist keine Option, die Ihnen zur Verfügung steht. Nicht, weil Sie mithalten müssten, sondern weil das Thema ohnehin bei Ihnen ankommt: über Ihre Mitarbeitenden, die es privat längst nutzen, über Ihre Kunden, die es erwarten, und über Ihre Dienstleister, die Ihnen etwas verkaufen wollen. Was Sie tatsächlich entscheiden können, ist nur, ob Sie es ungeordnet ankommen lassen oder vorher ordnen. Denn von außen betrachtet ist meist nicht zu unterscheiden, was Substanz hat, was in zwei Jahren noch existiert und was einfach nur laut ist.
 

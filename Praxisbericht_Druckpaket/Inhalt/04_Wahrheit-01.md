@@ -15,7 +15,7 @@ Ja, mit KI kann man heute Software bauen.
 Ein Prompt, ein bisschen „Vibecoding“ und zack, schon steht das interne CRM.
 Warum also noch teure SaaS-Lizenzen zahlen, wenn „die KI das doch eben baut“?
 
-## Die unbequeme Wahrheit
+## Die hässliche Wahrheit
 
 Wir als Profis in der Softwareentwicklung können das.
 Sie mit hoher Wahrscheinlichkeit nicht. Zumindest nicht zuverlässig im laufenden Betrieb.

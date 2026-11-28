@@ -13,7 +13,7 @@ Was bleibt, ist eine Rechnung und die Erinnerung, dass es beeindruckend war.
 
 Das Versprechen der Anbieter: Sie schicken Ihre Mitarbeitenden in eine Schulung, und danach arbeiten sie mit KI.
 
-## Die unbequeme Wahrheit
+## Die hässliche Wahrheit
 
 Ganz gleich, wie gut das Seminar ist, es kann nur einen Startimpuls geben. Danach sitzen Ihre Leute wieder allein am Schreibtisch und versuchen, sich an das Gesagte zu erinnern. Sobald das Tagesgeschäft Vorrang hat, verblasst das erworbene Wissen innerhalb weniger Wochen. Was bleibt, ist eine Rechnung und die Erinnerung, dass es beeindruckend war.
 

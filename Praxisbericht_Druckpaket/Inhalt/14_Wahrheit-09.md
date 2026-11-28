@@ -13,7 +13,7 @@ Das Platzen der KI-Blase ist kein Ende – es ist die Inventur vor der eigentlic
 
 „Blase.“ Kaum ein Begriff triggert gleichzeitig Gier, Angst und FOMO wie dieser. Bei Künstlicher Intelligenz hört man ihn derzeit oft.
 
-## Die unbequeme Wahrheit
+## Die hässliche Wahrheit
 
 Ja, eine Phase des Platzens und Korrigierens ist wahrscheinlich. Wir sehen dabei weniger eine Über- als eine Fehlbewertung: kurzfristig zu viel Zauber, langfristig zu wenig Fantasie. Ein kleiner Kreis professionalisiert seine Abläufe und holt messbaren Nutzen. Viele bleiben bei einfachen Chat-Anwendungen stehen.
 

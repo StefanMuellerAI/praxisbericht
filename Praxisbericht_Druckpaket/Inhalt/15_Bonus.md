@@ -15,7 +15,7 @@ Die Frage ist gut gemeint, aber schlecht gemacht.
 
 Diese Frage ist so verlockend. Ich würde sie vermutlich selbst meinen eigenen Mitarbeitenden stellen, wenn ich es nicht besser wüsste. Sie lautet: „Überleg doch mal, welche Aufgaben die KI für dich in Zukunft übernehmen könnte.“
 
-## Die unbequeme Wahrheit
+## Die hässliche Wahrheit
 
 Die Frage ist gut gemeint, aber schlecht gemacht. Egal, wie vernünftig Sie sie vortragen, Ihre Leute werden das immer als Angriff auf ihren Job verstehen und dann, wenn überhaupt, nur zögerlich antworten.
 

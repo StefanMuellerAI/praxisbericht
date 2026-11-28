@@ -13,7 +13,7 @@ Nicht KI ist das Problem, sondern der unbeschwerte und kaum nachvollziehbare Nut
 
 Die Szene ist banal und doch folgenschwer: Eine Datei wandert an die Privat-Mail, wird in ChatGPT, Gemini oder Claude hochgeladen, das Ergebnis landet zurück im Firmenkonto.
 
-## Die unbequeme Wahrheit
+## Die hässliche Wahrheit
 
 Was mit den Daten auf fremden Servern geschieht, weiß niemand so genau. Dahinter steckt selten böse Absicht. Ihre Leute nutzen private KI-Accounts, weil interne Lösungen fehlen oder schlechter funktionieren und weil belohnt wird, was kurzfristig produktiv wirkt. Nicht KI ist das Problem, sondern der unbeschwerte und kaum nachvollziehbare Nutzungsstil. Und der vielzitierte AI Workslop kostet am Ende mehr Zeit, als er spart.
 

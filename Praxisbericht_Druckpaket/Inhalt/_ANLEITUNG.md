@@ -41,7 +41,7 @@ Die Reihenfolge im Heft folgt der Nummer am Anfang des Dateinamens.
 - **Aufzählung:** Zeilen, die mit `- ` beginnen, werden im Fließtext zu Aufzählungspunkten (Vorbemerkung, Kapiteltexte, Abschlussseite).
 - **Zeilen mit `- Schlüssel: Wert`:** nur den Text hinter dem Doppelpunkt ändern, den Schlüssel stehen lassen.
 - **Überschriften mit `##`** sind feste Bausteine der Vorlage (z. B. `## Zitat`, `## Einstieg`, `## Auf einen Blick`). Bitte nicht umbenennen, nur den Text darunter ändern.
-- **In Kapiteln** wird jede `##`-Überschrift nach `## Einstieg` zu einem Abschnitt mit Randtitel. „Die unbequeme Wahrheit“ erscheint pink, „Die Lösung“ petrol, alles andere neutral (wie „Positiver Nebeneffekt“ im Bonus-Kapitel). Sie können Abschnitte ergänzen oder weglassen.
+- **In Kapiteln** wird jede `##`-Überschrift nach `## Einstieg` zu einem Abschnitt mit Randtitel. „Die hässliche Wahrheit“ erscheint pink, „Die Lösung“ petrol, alles andere neutral (wie „Positiver Nebeneffekt“ im Bonus-Kapitel). Sie können Abschnitte ergänzen oder weglassen.
 - **Kurze Beschriftungen** (Grafiken, Schritte): ` / ` erzwingt einen Zeilenumbruch, ` | ` trennt Felder, z. B. `Feld 1: Tools | KI-Tool anschaffen`.
 - **Geschütztes Leerzeichen:** `&nbsp;` hält zwei Wörter in einer Zeile zusammen, z. B. `120&nbsp;Organisationen`.
 - **Abweichender Text im Download:** Steht hinter einem Schlüssel der Zusatz `(Download)`, gilt diese Zeile nur für die Downloadausgabe, z. B. `- Stand (Download): Download-Ausgabe · Stand: November 2026`. Die Zeile ohne Zusatz gilt für den Druck.

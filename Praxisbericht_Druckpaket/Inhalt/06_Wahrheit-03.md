@@ -13,7 +13,7 @@ Am Anfang haben Ihre Mitarbeitenden deutlich mehr zu tun. Nicht weniger.
 
 Das Versprechen der Anbieter ist klar: KI übernimmt die Routine, alle haben mehr Zeit fürs Kerngeschäft.
 
-## Die unbequeme Wahrheit
+## Die hässliche Wahrheit
 
 Am Anfang haben Ihre Mitarbeitenden deutlich mehr zu tun. Nicht weniger. Ein Seminar zeigt, was das Werkzeug kann. Das ist der einfache Teil. Der schwierige Teil kommt danach: herauszufinden, wo sich im eigenen Arbeitsalltag der Einsatz wirklich lohnt. Das dauert. Und das lässt sich begleiten, aber nicht schulen. Wo Entscheidungswege bisher nur gelebt und nirgends aufgeschrieben wurden, müssen Sie sie erst systematisieren. Da wird es richtig mühsam.
 

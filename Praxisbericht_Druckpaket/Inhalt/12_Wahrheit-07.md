@@ -13,7 +13,7 @@ Es fehlen langfristige Studien, die die Wirkung in Euro und Dollar messen.
 
 Konkrete Versprechen zu Produktivitätszuwachs oder Kosteneinsparung sind nicht seriös.
 
-## Die unbequeme Wahrheit
+## Die hässliche Wahrheit
 
 Mehr Umsatz, weniger Kosten: Das sind die Versprechen, und sie können eingehalten werden. Wichtig ist dabei nur eines: KI ist noch nicht besonders alt. Im internationalen Vergleich fehlen langfristige Studien, die die Wirkung in Euro und Dollar messen.
 

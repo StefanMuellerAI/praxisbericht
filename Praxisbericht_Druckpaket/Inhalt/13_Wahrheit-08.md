@@ -13,7 +13,7 @@ Sie können auch mit einem Ferrari zum Bäcker fahren.
 
 Nur weil Sie mächtige Tools wie Claude Code ausrollen, heißt das noch lange nicht, dass jemand damit umgehen kann.
 
-## Die unbequeme Wahrheit
+## Die hässliche Wahrheit
 
 Sie können auch mit einem Ferrari zum Bäcker fahren, wo es das Fahrrad genauso tun würde.
 
