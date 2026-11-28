@@ -51,4 +51,4 @@ So nutzen Sie KI dort, wo sie wirklich Vorteile bringt, ohne Ihr Unternehmen mit
 
 ## Selbstcheck
 
-Um KI kümmert sich bei uns jemand nebenbei.
+Bei uns laufen KI-Eigenbauten, für die niemand die volle Verantwortung trägt.
