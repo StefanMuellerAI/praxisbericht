@@ -59,6 +59,7 @@ Die Reihenfolge im Heft folgt der Nummer am Anfang des Dateinamens.
 - Der Einstieg jedes Kapitels steht links auf der dunklen Seite unter der Überschrift, der übrige Text rechts. Das legt die Zeile `Kapitel-Einstieg: Auftaktseite` in `00_Allgemein.md` fest; mit `Textseite` stünde er wieder rechts über dem Text. Ein einzelnes Kapitel kann mit `- Einstieg: Textseite` abweichen.
 - Das Notizfeld auf den Textseiten füllt den freien Platz (höchstens sechs Linien) und entfällt, wenn kein Platz bleibt.
 - Die letzten zwei Wörter von Einstieg und Zitat bleiben zusammen, damit kein einzelnes Wort allein in der letzten Zeile steht.
+- Auch der Einstieg darf Aufzählungen enthalten (Zeilen mit `- ` am Anfang); sie erscheinen wie im übrigen Text mit pinkem Strich.
 - QR-Codes entstehen aus der Zeile `Adresse` im Baustein `## Termin`.
 - In der Downloadausgabe werden Internet- und E-Mail-Adressen von selbst anklickbar, auch die Quellen in den Fußnoten.
 - Seitenzahlen, Kopf- und Fußzeilen.

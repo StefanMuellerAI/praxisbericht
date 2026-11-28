@@ -150,6 +150,11 @@ strong, b { font-weight: 700; }
 .auftakt h1.lang { font-size: 36pt; line-height: 1.165; }
 .auftakt .alead { margin-top: 11mm; width: 150mm; font-family: "Bree"; font-size: 17pt; line-height: 1.47; }
 .auftakt .alead p + p { margin-top: 0.5em; }
+/* Aufzählungen im Einstieg (Auftaktseite und Textseite): pinker Gedankenstrich wie im Fließtext */
+.auftakt .alead ul, .textseite .lead ul { margin: 0.5em 0 0; padding: 0; list-style: none; }
+.auftakt .alead ul + p, .textseite .lead ul + p { margin-top: 0.5em; }
+.auftakt .alead li, .textseite .lead li { position: relative; padding-left: 6mm; }
+.auftakt .alead li::before, .textseite .lead li::before { content: "–"; position: absolute; left: 0; color: var(--pink); }
 .auftakt .blick-lab { position: absolute; left: 22mm; top: 141.32mm; font-size: 7.2pt; line-height: 1; color: var(--pink); }
 .auftakt.gelb .blick-lab { color: var(--k100); }
 .auftakt .dia { position: absolute; left: 22mm; top: 148.64mm; width: 166mm; font-size: 10.6pt; line-height: 1.34; font-weight: 600; }

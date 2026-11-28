@@ -1,28 +1,66 @@
 <!-- Seite 8–9 · Wahrheit 03 -->
 
-# Im ersten Jahr kostet KI Sie Zeit & Geld!
+# Jetzt gerade kostet KI Sie mehr Zeit, statt weniger.
 
 - Vorlage: Kapitel
 - Nummer: 03
 
 ## Zitat
 
-Am Anfang haben Ihre Mitarbeitenden deutlich mehr zu tun. Nicht weniger.
+Mehr Text, mehr Rauschen, mehr Prüfaufwand ohne echten Mehrwert.
 
 ## Einstieg
 
-Das Versprechen der Anbieter ist klar: KI übernimmt die Routine, alle haben mehr Zeit fürs Kerngeschäft.
+Mit KI sparen Sie massiv Zeit.
+So lautet das Versprechen.
+Mehr Effizienz, weniger Routine, mehr Fokus aufs Kerngeschäft.
+
+Wenn Sie aber bereits Chatbots im Einsatz haben, stellen Sie sich zwangsläufig zwei Fragen:
+
+- Stimmt das wirklich für uns?
+- Und noch wichtiger: Spüren wir das irgendwo oder ist einfach nur alles voller geworden?
 
 ## Die hässliche Wahrheit
 
-Am Anfang haben Ihre Mitarbeitenden deutlich mehr zu tun. Nicht weniger. Ein Seminar zeigt, was das Werkzeug kann. Das ist der einfache Teil. Der schwierige Teil kommt danach: herauszufinden, wo sich im eigenen Arbeitsalltag der Einsatz wirklich lohnt. Das dauert. Und das lässt sich begleiten, aber nicht schulen. Wo Entscheidungswege bisher nur gelebt und nirgends aufgeschrieben wurden, müssen Sie sie erst systematisieren. Da wird es richtig mühsam.
+In den meisten Unternehmen ist aktuell das Gegenteil der Fall.
+Selbst wenn Sie intern noch gar keine KI offiziell eingeführt haben, haben viele das Gefühl:
+„Es ist mehr zu tun als je zuvor.“
+Dieses Gefühl täuscht nicht.
+
+KI wirkt im gesamten Wirtschaftskreislauf:
+
+- Lieferanten, Dienstleister und Agenturen schreiben mit KI.
+- Mitarbeitende probieren ChatGPT & Co. privat oder „nebenbei“ aus.
+
+Ergebnis am Beispiel E-Mail, intern wie extern:
+
+- Nachrichten werden länger, weil KI sie „mal eben“ schreibt.
+- Formulierungen werden schwammiger und müssen genauer geprüft werden.
+
+Mehr Text, mehr Rauschen, mehr Prüfaufwand ohne echten Mehrwert.
 
 ## Die Lösung
 
-Kommt aus der Verwaltung und heißt Aufgabenkritik (und hat überhaupt nichts mit KI zu tun). Die Aufgabenkritik beschreibt den Schritt vor jeder Veränderung. Suchen Sie Aufgaben, auf die künftig verzichtet werden kann. Nicht jeder Handgriff Ihrer Mitarbeitenden ist heute noch nötig. Das schafft den Platz, den Sie sonst nirgends herbekommen. Denn was Sie streichen, müssen Sie hinterher weder digitalisieren noch mit KI bearbeiten.
+Wir nennen das AI Workslop: minderwertige, KI-generierte Arbeitsergebnisse, die gut aussehen, aber Ihre Zeit fressen.
+Egal, ob sie von außen ins Unternehmen kommen oder intern entstehen – sie sind ein Produktivitätskiller.
 
-Es gibt noch einen zweiten Punkt, warum das hier so wichtig ist: Wenn KI sukzessive Routineaufgaben übernimmt, werden die freien Zeitslots Ihrer Mitarbeitenden logischerweise mit anspruchsvolleren Aufgaben gefüllt. Das führt nachweislich zu mehr mentaler Auslastung. Vor der Einführung von KI heißt es also ausmisten. So halten Sie die Belastung Ihrer Leute in der Waage.
+Das wirksamste Gegenmittel heißt: Qualitätsrichtlinie.
+
+- Sie und Ihre Führungskräfte definieren klar, wie Arbeitsergebnisse aussehen müssen: Umfang, Tiefe, Struktur, Beispiele.
+- Dieser Standard wird konsequent eingefordert und verteidigt – bei Texten, Präsentationen, Auswertungen, Tickets, Dokumentation.
+
+Alles, was diese Qualitätsrichtlinie nicht erfüllt, wird nicht akzeptiert. Damit filtern Sie AI Workslop von Anfang an raus.
+
+## Wie die KI-Strategie hier ansetzt
+
+Im Rahmen einer KI-Strategie:
+
+- entwickeln wir mit Ihnen konkrete Vorlagen für solche Qualitätsrichtlinien,
+- passen sie auf Ihre wichtigsten Prozesse an
+- und geben Ihnen Formulierungs- und Kommunikationstipps, damit diese Standards im Alltag tatsächlich eingehalten werden.
+
+So sorgt KI nicht länger für mehr Rauschen, sondern für weniger Arbeit bei höherer Qualität.
 
 ## Selbstcheck
 
-Wir haben KI eingeführt, ohne vorher Aufgaben zu streichen.
+Bei uns gibt es keine Qualitätsrichtlinie für Arbeitsergebnisse.

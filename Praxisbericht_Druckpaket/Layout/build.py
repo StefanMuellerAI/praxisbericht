@@ -688,7 +688,7 @@ def v_kapitel(doc, ctx):
             z = f'<div class="zitat" id="m{n}-zitat">{fliess(klebe(zitat(" ".join(zit.absaetze))))}</div>'
         links = ""
         if einstieg and einstieg_links:
-            links = f'<div class="alead">{absaetze(einstieg.absaetze, lambda a: fliess(klebe(a)))}</div>{messpunkt(n, "lead")}'
+            links = f'<div class="alead">{fluss(einstieg.folge, lambda a: fliess(klebe(a)))}</div>{messpunkt(n, "lead")}'
         wort = "" if nummer.isdigit() else " wort"
         dach = doc.kv.get("dachzeile", ctx["kapitel_dachzeile"] if nummer.isdigit() else "")
         kdach = f'<div class="kdach{wort}">{esc(dach)}</div>' if dach else ""
@@ -715,7 +715,7 @@ def v_kapitel(doc, ctx):
     def textseite(n, fit):
         lead = ""
         if einstieg and not einstieg_links:
-            lead = f'<div class="lead">{absaetze(einstieg.absaetze, lambda a: fliess(klebe(a)))}</div>'
+            lead = f'<div class="lead">{fluss(einstieg.folge, lambda a: fliess(klebe(a)))}</div>'
         abschnitte = ""
         for i, teil in enumerate(rest):
             box = ""
