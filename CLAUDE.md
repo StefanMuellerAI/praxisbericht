@@ -67,7 +67,8 @@ Fehlt `.venv`: `uv venv .venv --python 3.12 && uv pip install --python .venv/bin
 - Silbentrennung nur über `Layout/trennungen.txt` (weiche Trennstellen). Die Trennautomatik bleibt aus, weil das deutsche
   pyphen-Wörterbuch Fehler macht („Mita-rbeitenden“). Wörter mit Bindestrich bleiben im Fließtext zusammen.
 - Der Build rendert in Runden, bis sich nichts mehr ändert: messen, dann Notizlinien, Titelgröße und Schriftgrad der Textseite anpassen
-  (11,3 pt -> 10,6 pt -> 10 pt, `STUFEN` in build.py). Der Einstieg aller Kapitel steht seit 28.11.2026 links auf der Auftaktseite (`Kapitel-Einstieg: Auftaktseite` in `00_Allgemein.md`;
+  (11,3 pt -> 10,6 pt -> 10 pt -> 10 pt mit 14,4 pt Zeilenabstand, `STUFEN` in build.py; die letzte Stufe ist die Grenze, darüber hinaus
+  hilft nur Kürzen). Der Einstieg aller Kapitel steht seit 28.11.2026 links auf der Auftaktseite (`Kapitel-Einstieg: Auftaktseite` in `00_Allgemein.md`;
   je Kapitel mit `- Einstieg: Textseite` umkehrbar).
   Jede Seite steckt in einem `inline-block` (`.blatt`), damit zu langer Text nicht auf die Folgeseite wandert.
 

@@ -40,6 +40,8 @@ Vibecoding ist nicht per se eine schlechte Idee.
 Gefährlich wird es, wenn niemand in Ihrer IT oder Softwareentwicklung die volle Verantwortung für diese interne App übernehmen kann.
 Dann ist der Versuch, stabile SaaS-Lösungen durch schnelle KI-Eigenbauten zu ersetzen, kein Fortschritt, sondern ein hohes Geschäftsrisiko.
 
+## Wie die KI-Strategie hier ansetzt
+
 Genau deshalb definieren wir in der KI-Strategie gemeinsam mit Ihnen:
 
 - klare Leitplanken, wann Eigenentwicklungen sinnvoll sind

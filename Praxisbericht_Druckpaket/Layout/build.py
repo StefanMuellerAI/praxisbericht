@@ -653,7 +653,8 @@ def g_abstand(t, n):
 GRAFIKEN["abstand"] = g_abstand
 
 
-STUFEN = [("", "11,3 pt"), ("mittel", "10,6 pt"), ("kompakt", "10 pt")]     # Schriftgrade der Kapitel-Textseite, je nach Textmenge
+# Schriftgrade der Kapitel-Textseite, je nach Textmenge; die letzte Stufe ist die Grenze dessen, was eine Seite fasst
+STUFEN = [("", "11,3 pt"), ("mittel", "10,6 pt"), ("kompakt", "10 pt"), ("kompakt eng", "10 pt mit engerem Zeilenabstand")]
 
 
 def v_kapitel(doc, ctx):

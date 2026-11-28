@@ -345,3 +345,8 @@ strong, b { font-weight: 700; }
 .textseite.kompakt .absch .lab { padding-top: 2.2pt; }
 .textseite.kompakt .lead { margin-bottom: 22pt; }
 .textseite.kompakt .absch + .absch { margin-top: 5mm; }
+.textseite.eng .absatz { line-height: 14.4pt; }
+.textseite.eng .absatz p, .textseite.eng .absatz ul { margin-bottom: 0.62em; }
+.textseite.eng .absatz p:last-child, .textseite.eng .absatz ul:last-child { margin-bottom: 0; }
+.textseite.eng .absatz p + ul { margin-top: -0.36em; }
+.textseite.eng .absch + .absch { margin-top: 4.4mm; }

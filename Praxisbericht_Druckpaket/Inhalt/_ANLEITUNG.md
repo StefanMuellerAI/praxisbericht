@@ -55,7 +55,7 @@ Die Reihenfolge im Heft folgt der Nummer am Anfang des Dateinamens.
 - Über der Kapitelnummer steht „Hässliche Wahrheit“. Den Wortlaut ändern Sie in `00_Allgemein.md` in der Zeile `Kapitel-Dachzeile`.
 - Zitate bekommen ihre Anführungszeichen automatisch.
 - Zu lange Kapitelüberschriften werden eine Stufe kleiner gesetzt.
-- Ist ein Kapiteltext für die Textseite zu lang, wird er von selbst etwas kleiner gesetzt (10,6 pt, notfalls 10 pt statt 11,3 pt). Der Baubericht nennt die Seite.
+- Ist ein Kapiteltext für die Textseite zu lang, wird er von selbst etwas kleiner gesetzt (10,6 pt, dann 10 pt, zuletzt 10 pt mit engerem Zeilenabstand statt 11,3 pt). Der Baubericht nennt die Seite. Reicht auch das nicht, meldet er, um wie viele Millimeter gekürzt werden muss.
 - Der Einstieg jedes Kapitels steht links auf der dunklen Seite unter der Überschrift, der übrige Text rechts. Das legt die Zeile `Kapitel-Einstieg: Auftaktseite` in `00_Allgemein.md` fest; mit `Textseite` stünde er wieder rechts über dem Text. Ein einzelnes Kapitel kann mit `- Einstieg: Textseite` abweichen.
 - Das Notizfeld auf den Textseiten füllt den freien Platz (höchstens sechs Linien) und entfällt, wenn kein Platz bleibt.
 - Die letzten zwei Wörter von Einstieg und Zitat bleiben zusammen, damit kein einzelnes Wort allein in der letzten Zeile steht.
