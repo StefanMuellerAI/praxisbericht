@@ -1,0 +1,324 @@
+/* ==========================================================================
+   Praxisbericht – Layout-Vorlage (Printausgabe A4, CMYK, 3 mm Beschnitt)
+   Alle Maße stammen aus dem Druck-PDF vom 26.11.2026.
+   Farben ausschließlich als device-cmyk(), damit das PDF rein CMYK bleibt.
+   ========================================================================== */
+
+@font-face { font-family: "Mont"; font-weight: 400; src: url("../Document%20fonts/Montserrat-Regular.ttf"); }
+@font-face { font-family: "Mont"; font-weight: 500; src: url("../Document%20fonts/Montserrat-Medium.ttf"); }
+@font-face { font-family: "Mont"; font-weight: 600; src: url("../Document%20fonts/Montserrat-SemiBold.ttf"); }
+@font-face { font-family: "Mont"; font-weight: 700; src: url("../Document%20fonts/Montserrat-Bold.ttf"); }
+@font-face { font-family: "Bree"; font-weight: 400; src: url("../Document%20fonts/BreeSerif-Regular.ttf"); }
+
+@page { size: 210mm 297mm; margin: 0; bleed: 3mm; }
+@page dunkel { background: device-cmyk(0.5 0.4 0.4 1); }
+@page pink   { background: device-cmyk(0 1 0.15 0); }
+@page gelb   { background: device-cmyk(0 0.08 1 0); }
+
+:root {
+  --pink:   device-cmyk(0 1 0.15 0);
+  --tief:   device-cmyk(0.5 0.4 0.4 1);
+  --k100:   device-cmyk(0 0 0 1);
+  --weiss:  device-cmyk(0 0 0 0);
+  --petrol: device-cmyk(0.86 0.45 0.38 0.45);
+  --gelb:   device-cmyk(0 0.08 1 0);
+  --k70:    device-cmyk(0 0 0 0.7);
+  --k55:    device-cmyk(0 0 0 0.55);
+  --k35:    device-cmyk(0 0 0 0.35);
+  --k6:     device-cmyk(0 0 0 0.06);
+}
+
+html { font-family: "Mont"; font-weight: 400; font-size: 11.3pt; line-height: 1.575; color: var(--k100); }
+body { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: 400; bookmark-level: none; }
+p { margin: 0; }
+strong, b { font-weight: 700; }
+.nw { white-space: nowrap; }
+
+.page { width: 210mm; height: 297mm; break-after: page; break-inside: avoid; overflow: visible; }
+/* Jede Seite steckt in einem inline-block: dessen Inhalt bricht WeasyPrint nie auf die Folgeseite um.
+   Zu langer Text bleibt damit sichtbar auf seiner Seite stehen (und der Build warnt), statt zu wandern. */
+.blatt { display: inline-block; vertical-align: top; position: relative; width: 210mm; height: 297mm; }
+.page[data-bm] { bookmark-level: 1; bookmark-label: attr(data-bm); }
+.page.dunkel { page: dunkel; color: var(--weiss); }
+.page.pink   { page: pink;   color: var(--weiss); }
+.page.gelb   { page: gelb; }
+
+.bree { font-family: "Bree"; font-weight: 400; }
+.vers { text-transform: uppercase; }
+.sperr { font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+.m { height: 0; }                                            /* unsichtbare Messpunkte */
+
+/* ---------- Kopf- und Fußzeile ---------- */
+.kopf { position: absolute; left: 22mm; width: 166mm; top: 12.5mm; height: 6mm; box-sizing: border-box;
+        border-bottom: 0.7pt solid var(--petrol); font-size: 7.4pt; line-height: normal; color: var(--k70); }
+.kopf .knr { position: absolute; right: 0; top: -0.72mm; font-family: "Bree"; font-size: 13pt; line-height: 1; color: var(--pink); }
+.fuss { position: absolute; left: 22mm; width: 166mm; top: 281.86mm; display: flex; align-items: baseline;
+        line-height: normal; font-size: 7.4pt; color: var(--k70); }
+.fuss .nr { font-weight: 700; font-size: 8.6pt; color: var(--k100); }
+.fuss.links .nr { margin-right: 14pt; }
+.fuss.rechts { justify-content: flex-end; }
+.fuss.rechts .nr { margin-left: 14pt; }
+.page.dunkel .fuss .nr, .page.pink .fuss .nr { color: var(--weiss); }
+.fuss.nur-nr .firma { display: none; }
+
+/* ---------- Titelseite ---------- */
+.titel .dach { position: absolute; left: 16mm; top: 13.873mm; display: flex; align-items: flex-start; font-size: 7.4pt; line-height: 1.45; letter-spacing: 0.3em; }
+.titel .dach i { display: block; width: 10mm; height: 0.6mm; background: var(--pink); margin: 1.593mm 4.4mm 0 0; flex: none; }
+.signet { position: absolute; }
+.titel .signet { right: 16mm; top: 9mm; width: 10.9mm; height: 15.03mm; }
+.titel .bild { position: absolute; left: 56.5mm; top: 10mm; width: 97mm; }
+.titel h1 { position: absolute; left: 15.2mm; top: 148.38mm; width: 185mm; font-family: "Bree"; font-size: 94pt; line-height: 0.93; color: var(--tief); }
+.titel .unter { position: absolute; left: 16mm; top: 212.97mm; width: 120mm; font-size: 22pt; line-height: 1.455; }
+.titel .anreisser { position: absolute; left: 16mm; top: 243mm; width: 170mm; font-size: 13pt; line-height: 1.46; }
+.titel .abbinder { position: absolute; left: 16mm; top: 264.5mm; width: 178mm; box-sizing: border-box; border-top: 0.5pt solid var(--k55);
+                   padding-top: 3.95mm; display: flex; justify-content: space-between; align-items: flex-end; font-size: 8.5pt; line-height: 1.535; }
+
+/* ---------- Vorbemerkung ---------- */
+.vorbem h1 { position: absolute; left: 22mm; top: 31mm; font-family: "Bree"; font-size: 32pt; line-height: 1.12; }
+.vorbem .satz { position: absolute; left: 22mm; top: 53.73mm; width: 166mm; display: flex; }
+.vorbem .rand { width: 40mm; flex: none; padding-top: 3.5pt; }
+.vorbem .rand .lab { font-size: 8pt; line-height: 1.5; letter-spacing: 0.16em; color: var(--k55); }
+.vorbem .rand .wert { font-size: 8.4pt; line-height: 1.45; margin-top: -0.09mm; }
+.vorbem .text { width: 126mm; }
+.text p, .absatz p { margin: 0 0 0.83em; hyphens: manual; }
+.text p:last-child, .absatz p:last-child { margin-bottom: 0; }
+.terminbox { background: var(--k6); margin-top: 5mm; height: 35mm; box-sizing: border-box; padding: 4mm 5mm; display: flex; }
+.terminbox .qr { width: 27mm; height: 27mm; background: var(--weiss); box-sizing: border-box; padding: 2.65mm; flex: none; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.terminbox .tt { margin-left: 6mm; padding-top: 5.88mm; }
+.terminbox .t1 { font-weight: 700; font-size: 11.3pt; line-height: 1; }
+.terminbox .t2 { font-weight: 600; font-size: 10pt; line-height: 1; margin-top: 2.5mm; }
+.terminbox .t3 { font-size: 8.2pt; line-height: 1; margin-top: 2.92mm; color: var(--k70); }
+.vorbem .schluss { margin-top: 6.53mm; }
+
+/* ---------- Zahlenseiten ---------- */
+.zahlen .satz { position: absolute; left: 22mm; top: 31.198mm; width: 166mm; }
+.zahlen.mit-dach .satz { top: 31.318mm; }
+.zahlen .dach { font-size: 7.2pt; line-height: 1; color: var(--pink); margin-bottom: 2.433mm; }
+.zahlen h1 { font-family: "Bree"; font-size: 24pt; line-height: 1.12; text-transform: uppercase; margin-bottom: 2.197mm; }
+.zahlen.mit-dach h1 { font-size: 28pt; text-transform: none; margin-bottom: 2.51mm; }
+.zahlen .intro { font-family: "Bree"; font-size: 13.6pt; line-height: 19pt; }
+.zahlen .legende { font-weight: 700; font-size: 7pt; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: var(--k70); margin: 2.929mm 0 2.529mm; }
+.zrow { border-top: 1.1pt solid var(--k100); padding: 2.801mm 0 3.1mm; display: flex; }
+.zahlen.mit-dach .zrow { padding: 3.601mm 0 3.9mm; }
+.zrow .zw { width: 40mm; flex: none; }
+.zrow .zusatz { font-weight: 700; font-size: 7pt; line-height: 8pt; text-transform: uppercase; letter-spacing: 0.14em; padding-bottom: 1.5px; }
+.zrow .wert { font-family: "Bree"; font-size: 30pt; line-height: 1; color: var(--pink); margin-top: 1pt; white-space: nowrap; }
+.ref { font-family: "Mont"; font-weight: 700; font-size: 7pt; line-height: 1; color: var(--k70); position: relative; top: -7.737mm; margin-left: 0.8mm; }
+.zrow .zt { width: 126mm; font-size: 9.6pt; line-height: 13.8pt; }
+.zrow .studie { font-weight: 700; }
+.zbox { background: var(--tief); color: var(--weiss); margin-top: 1mm; }
+.zbox.gross { padding: 5mm 7mm 5.2mm; }
+.zbox .vgl { display: flex; }
+.zbox .vgl .sp { width: 88mm; flex: none; }
+.zbox .vgl .sp.r { width: 64mm; }
+.zbox .vgl .wert { font-family: "Bree"; font-size: 46pt; line-height: 1; white-space: nowrap; }
+.zbox .vgl .sp.l .wert { color: var(--pink); }
+.zbox .vgl .ref { color: var(--weiss); top: -12.453mm; }
+.zbox .vgl .vt { font-weight: 500; font-size: 9.4pt; line-height: 13.4pt; margin-top: 1mm; width: 78mm; }
+.zbox .vgl .sp.r .vt { width: 64mm; }
+.zbox .hinweis { font-size: 7.2pt; line-height: 1.4; margin-top: 1.786mm; }
+.zbox .kern { font-family: "Bree"; font-size: 13.4pt; line-height: 18.4pt; }
+.zbox.gross .kern { border-top: 0.6pt solid var(--weiss); margin-top: 2.63mm; padding-top: 2.557mm; }
+.zbox .lesart { font-weight: 500; font-size: 9.4pt; line-height: 13.4pt; margin-top: 1.2mm; }
+.zbox.klein { padding: 4.4mm 6mm 4.8mm; }
+.zbox.klein .kern { line-height: 18.6pt; }
+.fn { margin-top: 3mm; font-size: 6pt; line-height: 8pt; color: var(--k70); }
+.fn p { margin: 0 0 1.5px; }
+.fn b { color: var(--k100); }
+
+/* ---------- Kapitel: Auftaktseite ---------- */
+.auftakt .num { position: absolute; left: 19.5mm; top: 14mm; font-family: "Bree"; font-size: 190pt; line-height: 1; color: var(--pink); white-space: nowrap; }
+.auftakt .num.wort { left: 20.5mm; top: 29.15mm; font-size: 104pt; color: var(--k100); }
+.auftakt.dunkel .num.wort { color: var(--pink); }
+.auftakt .h1w { position: absolute; left: 22mm; top: 86mm; width: 166mm; }
+.auftakt h1 { font-family: "Bree"; font-size: 42pt; line-height: 1.12; text-transform: uppercase; }
+.auftakt h1.lang { font-size: 36pt; line-height: 1.165; }
+.auftakt .blick-lab { position: absolute; left: 22mm; top: 141.32mm; font-size: 7.2pt; line-height: 1; color: var(--pink); }
+.auftakt.gelb .blick-lab { color: var(--k100); }
+.auftakt .dia { position: absolute; left: 22mm; top: 148.64mm; width: 166mm; font-size: 10.6pt; line-height: 1.34; font-weight: 600; }
+.dia .cap { font-weight: 500; font-size: 9.6pt; line-height: 1.42; margin-top: 6.19mm; }
+.dia .zeile { border-top: 1.1pt solid var(--k100); padding-top: 12pt; display: flex; align-items: center; }
+.dia .zeile + .zeile { margin-top: 5.03mm; }
+.dia .zl { width: 30mm; flex: none; font-weight: 700; }
+.dia .hin { margin-left: 4mm; font-weight: 500; }
+.kasten > span { display: block; }
+.kasten { box-sizing: border-box; border: 0.95pt solid var(--weiss); display: flex; align-items: center; justify-content: center; text-align: center; flex: none; }
+.kasten.p { border-color: var(--pink); color: var(--pink); }
+.kasten.pf { border-color: var(--pink); background: var(--pink); color: var(--weiss); }
+.kasten.strich { border: 0.95pt dashed var(--pink); color: var(--pink); }
+.pfeil { width: 9mm; height: 3.25mm; flex: none; display: block; position: relative; top: -0.04mm; }
+.tp { color: var(--pink); }
+
+.dia.treppe .stufen { border-top: 1.1pt solid var(--k100); padding-top: 12pt; }
+.dia.treppe .st { display: flex; align-items: flex-end; height: 56mm; }
+.dia.treppe .s1 { width: 38mm; height: 18.2mm; }
+.dia.treppe .s2 { width: 38mm; height: 33.6mm; border-left: none; }
+.dia.treppe .s3 { width: 40mm; height: 56mm; margin-left: 3mm; }
+.dia.treppe .s4 { width: 44mm; height: 56mm; margin-left: 3mm; }
+
+.dia.ketten .kasten { height: 21mm; }
+.dia.werkzeug .kasten { width: 27mm; }
+.dia.richtung .kasten { width: 44mm; }
+.dia.richtung .kasten + .kasten { margin-left: 4mm; }
+.dia.ferrari .kasten { width: 40mm; }
+.dia.ferrari .zl { display: none; }
+
+.dia.raster .zeile + .zeile { margin-top: 4mm; }
+.dia.raster .kasten { width: 20mm; height: 22.4mm; font-family: "Bree"; font-weight: 400; font-size: 24pt; line-height: 1; }
+.dia.raster .kasten + .kasten { margin-left: 4mm; }
+.dia.raster .cap { margin-top: 4mm; }
+
+.dia.filter .fl { border-top: 1.1pt solid var(--k100); padding-top: 12pt; }
+.dia.filter .reihe { display: flex; align-items: center; height: 54.6mm; position: relative; }
+.dia.filter .ein, .dia.filter .aus { display: flex; flex-direction: column; justify-content: center; flex: none; }
+.dia.filter .ein { width: 41.3mm; }
+.dia.filter .ein .kasten { width: 42mm; height: 15.4mm; }
+.dia.filter .ein .kasten + .kasten, .dia.filter .aus .kasten + .kasten { margin-top: 3mm; }
+.dia.filter .pfeil.rein { position: absolute; left: 32.3mm; top: 25.635mm; }
+.dia.filter .mitte { width: 46mm; height: 54.6mm; }
+.dia.filter .aus .kasten { width: 52mm; height: 25.2mm; }
+
+.dia.schatten .kasten { height: 23.8mm; width: 32mm; }
+.dia.schatten .kasten.breit { width: 37mm; }
+.dia.schatten .klammer { margin: 6.19mm 0 0 37mm; width: 88mm; box-sizing: border-box; border-top: 0.95pt dashed var(--pink); padding-top: 1.52mm; text-align: center; color: var(--pink); }
+.dia.schatten .cap { margin-top: 3.6mm; }
+
+.dia.kurve { top: 148.63mm; height: 52mm; }
+.dia.kurve .lb { position: absolute; white-space: nowrap; }
+.dia.kurve svg { position: absolute; left: 0; width: 166mm; height: 39mm; }
+.dia.kurve .med { font-weight: 500; }
+.dia.kurve .kl { font-size: 9.6pt; }
+
+.dia.felder .zeile { align-items: stretch; }
+.dia.felder .zeile + .zeile { margin-top: 4mm; }
+.dia.felder .kasten { width: 81mm; height: 26.6mm; border-color: var(--k100); flex-direction: column; font-weight: 500; padding: 0 3mm; }
+.dia.felder .kasten + .kasten { margin-left: 4mm; }
+.dia.felder .kasten.stark { border-width: 2pt; }
+.dia.felder .kasten b { display: block; font-weight: 700; }
+.page.gelb .dia .zeile { border-top-color: var(--k100); }
+
+.auftakt .zitat { position: absolute; left: 22mm; bottom: 26.97mm; width: 144mm; font-weight: 500; font-size: 16pt; line-height: 1.47; }
+.auftakt .zitat::before { content: ""; display: block; width: 18mm; height: 1.1mm; background: var(--pink); margin-bottom: 6.03mm; }
+.auftakt.gelb .zitat::before { background: var(--k100); }
+
+/* ---------- Kapitel: Textseite ---------- */
+.textseite .satz { position: absolute; left: 22mm; top: 31mm; width: 166mm; }
+.textseite .lead { font-family: "Bree"; font-size: 17pt; line-height: 1.47; margin-bottom: 27pt; }
+.textseite .lead p + p { margin-top: 0.5em; }
+.absch { border-top: 1.1pt solid var(--k35); padding-top: 12pt; display: flex; }
+.absch + .absch { margin-top: 6.13mm; }
+.absch .lab { width: 40mm; flex: none; box-sizing: border-box; padding: 3.5pt 4mm 0 0; font-size: 8pt; line-height: 1.5; letter-spacing: 0.16em; }
+.absch .absatz { width: 126mm; }
+.absch.wahrheit { border-top-color: var(--pink); }
+.absch.wahrheit .lab { color: var(--pink); }
+.absch.loesung { border-top-color: var(--petrol); }
+.absch.loesung .lab { color: var(--petrol); }
+.absch.neutral { border-top-width: 0.5pt; }
+.platzhalter { border: 1pt dashed var(--pink); padding: 3.94mm 4mm 3.4mm 3.6mm; color: var(--pink); margin-top: 0.1mm; }
+.platzhalter .pl { font-size: 7.2pt; line-height: 1; letter-spacing: 0.2em; }
+.platzhalter .pt { font-weight: 500; font-size: 9.2pt; line-height: 1.45; margin-top: 2.19mm; }
+.notizen { position: absolute; left: 22mm; width: 166mm; bottom: 30mm; border-top: 0.5pt solid var(--k35); padding-top: 12pt; display: flex; }
+.notizen .lab { width: 40mm; flex: none; padding-top: 3.78pt; font-size: 8pt; line-height: 1.5; letter-spacing: 0.16em; color: var(--k55); }
+.notizen .linien { width: 126mm; }
+.notizen .linien i { display: block; box-sizing: border-box; height: 36.5px; border-bottom: 0.45pt solid var(--k35); }
+.notizen .linien i:first-child { height: 6mm; }
+
+/* ---------- Abschluss (pinke Seite) ---------- */
+.abschluss .satz { position: absolute; left: 22mm; top: 30mm; width: 166mm; font-weight: 500; font-size: 11pt; line-height: 1.5; }
+.abschluss h1 { width: 166mm; font-family: "Bree"; font-size: 36pt; line-height: 1.165; text-transform: uppercase; margin-bottom: 6mm; }
+.abschluss .stufen { display: flex; width: 166mm; margin-bottom: 5mm; }
+.abschluss .stufe { width: 50mm; flex: none; box-sizing: border-box; border-top: 1.1pt solid var(--weiss); padding-top: 2.71mm; }
+.abschluss .stufe + .stufe { margin-left: 8mm; }
+.abschluss .stufe .sn { font-family: "Bree"; font-size: 24pt; line-height: 1; }
+.abschluss .stufe .stx { font-weight: 500; font-size: 9.6pt; line-height: 1.42; margin-top: 1.41mm; }
+.abschluss ul { margin: 0 0 3.94mm; padding: 0; list-style: none; }
+.abschluss li { position: relative; padding-left: 5mm; margin-bottom: 1.2mm; }
+.abschluss li::before { content: "–"; position: absolute; left: 0; }
+.abschluss .satz p { margin: 0 0 3.94mm; }
+.abschluss .satz > p { width: 166mm; }
+.abschluss .satz p:last-child { margin-bottom: 0; }
+.abschluss h2 { font-family: "Bree"; font-size: 22pt; line-height: 1.12; text-transform: uppercase; margin: 6.4mm 0 4.44mm; }
+.abschluss .weg-lab { font-size: 7.2pt; line-height: 1; margin-top: 5mm; }
+.abschluss .weg { width: 166mm; display: flex; margin-top: 4.84mm; }
+.abschluss .schritt { width: 37mm; flex: none; box-sizing: border-box; border-top: 1.1pt solid var(--weiss); padding-top: 2.71mm; }
+.abschluss .schritt + .schritt { margin-left: 6mm; }
+.abschluss .schritt .sn { font-family: "Bree"; font-size: 24pt; line-height: 1; }
+.abschluss .schritt .stt { font-weight: 700; font-size: 10pt; line-height: 1.39; margin-top: 1.41mm; }
+.abschluss .schritt .stx { font-weight: 500; font-size: 8.6pt; line-height: 1.45; }
+.abschluss .termin { position: absolute; left: 22mm; top: 230mm; height: 40mm; display: flex; align-items: flex-end; }
+.abschluss .termin .qr { width: 40mm; height: 40mm; background: var(--weiss); box-sizing: border-box; padding: 3.9mm; flex: none; }
+.abschluss .termin .tt { margin-left: 8mm; font-size: 13pt; line-height: 1.57; font-weight: 500; margin-bottom: 0.04mm; }
+.abschluss .termin .tt b { display: block; }
+
+/* ---------- Bildseite mit Zitat ---------- */
+.bildseite .bild { position: absolute; left: -3mm; top: -3mm; width: 216mm; height: 258mm; object-fit: cover; }
+.bildseite .unten { position: absolute; left: 22mm; width: 166mm; bottom: 15.62mm; }
+.bildseite .zitat { font-family: "Bree"; font-size: 13.2pt; line-height: 1.42; }
+.bildseite .quelle { font-weight: 700; font-size: 7.6pt; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pink); margin-top: 2.54mm; }
+
+/* ---------- Über uns ---------- */
+.team h1 { position: absolute; left: 22mm; top: 31.39mm; font-family: "Bree"; font-size: 24pt; line-height: 1.12; text-transform: uppercase; }
+.team .leute { position: absolute; left: 22mm; top: 47.2mm; display: flex; }
+.team .mensch { width: 44mm; margin-right: 14mm; }
+.team .mensch img { display: block; width: 44mm; height: 44mm; object-fit: cover; }
+.team .mensch .name { font-family: "Bree"; font-size: 12pt; line-height: 1; margin-top: 3.2mm; white-space: nowrap; }
+.team .mensch .rolle { font-size: 7.8pt; line-height: 1; margin-top: 1mm; color: var(--k70); white-space: nowrap; }
+.team .brief-h { position: absolute; left: 22mm; top: 109.21mm; font-family: "Bree"; font-size: 17pt; line-height: 1; }
+.team .brief { position: absolute; left: 22mm; top: 120.87mm; width: 166mm; display: flex; justify-content: space-between; font-size: 10.4pt; line-height: 16pt; }
+.team .brief .sp { width: 78.5mm; }
+.team .brief p { margin: 0 0 7.6pt; }
+.team .brief strong { font-size: 9.4pt; }
+.team .brief .sig { font-family: "Bree"; font-size: 14pt; line-height: 1; margin-top: -0.6mm; }
+.team .medien { position: absolute; left: 22mm; top: 222.7mm; width: 166mm; box-sizing: border-box; border-top: 1.1pt solid var(--k100); padding-top: 3.29mm; display: flex; }
+.team .medien .sp { width: 96mm; flex: none; }
+.team .medien .sp + .sp { width: 70mm; }
+.team .medien .ml { font-weight: 700; font-size: 7pt; line-height: 1; letter-spacing: 0.2em; text-transform: uppercase; color: var(--k70); }
+.team .medien .mi { font-family: "Bree"; font-size: 10.8pt; line-height: 1.48; margin-top: 1.915mm; }
+.team .medien .mi i { font-style: normal; color: var(--pink); margin: 0 0.22em; }
+
+/* ---------- Rückseite ---------- */
+.rueck .signet { left: 95.575mm; top: 44mm; width: 18.85mm; height: 26mm; }
+.rueck h1 { position: absolute; left: 35mm; top: 92mm; width: 140mm; text-align: center; font-family: "Bree"; font-size: 25pt; line-height: 1.36; }
+.rueck .qr { position: absolute; left: 84mm; top: 152mm; width: 42mm; height: 42mm; background: var(--weiss); box-sizing: border-box; padding: 4.1mm; }
+.rueck .tt { position: absolute; left: 22mm; top: 198.07mm; width: 166mm; text-align: center; font-size: 10.5pt; line-height: 1.51; }
+.rueck .tt b { display: block; }
+.rueck .impressum { position: absolute; left: 16mm; top: 264.5mm; width: 178mm; box-sizing: border-box; border-top: 0.5pt solid var(--k55);
+                    padding-top: 3.75mm; display: flex; justify-content: space-between; align-items: flex-end; font-size: 7.4pt; line-height: 1.53; color: var(--k70); }
+.rueck .impressum .firma { font-weight: 700; font-size: 8.5pt; line-height: 1.53; color: var(--k100); margin-bottom: -0.15mm; }
+
+/* ---------- Selbstcheck auf den Textseiten (unten verankert, darüber das Notizfeld) ---------- */
+.selbstcheck { position: absolute; left: 22mm; width: 166mm; bottom: 30mm; border-top: 1.1pt solid var(--pink); padding-top: 12pt; display: flex; }
+.selbstcheck .lab { width: 40mm; flex: none; padding-top: 3.5pt; font-size: 8pt; line-height: 1.5; letter-spacing: 0.16em; color: var(--pink); }
+.selbstcheck .aussage { width: 126mm; }
+.selbstcheck .t { font-family: "Bree"; font-size: 13.6pt; line-height: 19pt; }
+.selbstcheck .kreuz { display: flex; align-items: center; margin-top: 2.6mm; font-weight: 600; font-size: 8.6pt; line-height: 1; }
+.selbstcheck .kreuz i { display: block; width: 4.6mm; height: 4.6mm; box-sizing: border-box; border: 0.95pt solid var(--k100); margin-right: 2.4mm; flex: none; }
+
+/* ---------- Themenseite (weiße Textseite mit Überschrift und Abschnitten) ---------- */
+.thema .satz { position: absolute; left: 22mm; top: 31.318mm; width: 166mm; }
+.thema .dach { font-size: 7.2pt; line-height: 1; color: var(--pink); margin-bottom: 2.433mm; }
+.thema h1 { font-family: "Bree"; font-size: 28pt; line-height: 1.12; margin-bottom: 6mm; }
+.thema .lead { font-family: "Bree"; font-size: 17pt; line-height: 1.47; margin-bottom: 27pt; }
+.thema .zbox { margin-top: 8mm; }
+
+/* ---------- Abschluss-Seite: Angebot links, QR-Code rechts ---------- */
+.abschluss .angebot { display: flex; justify-content: space-between; align-items: flex-start; }
+.abschluss .an-l { width: 116mm; }
+.abschluss .an-l h2 { margin-top: 0; }
+.abschluss .an-r { width: 34mm; flex: none; }
+.abschluss .an-r .qr { width: 34mm; height: 34mm; background: var(--weiss); box-sizing: border-box; padding: 3.3mm; }
+.abschluss .adr b { font-weight: 700; white-space: nowrap; }
+.abschluss .ueber { margin-top: 5mm; }
+
+/* ---------- Foto mit Termin (Zwischen-CTA) ---------- */
+.bildtermin .bild { position: absolute; left: -3mm; top: -3mm; width: 216mm; height: 193mm; object-fit: cover; }
+.bildtermin .feld { position: absolute; left: 22mm; top: 201mm; width: 166mm; display: flex; justify-content: space-between; align-items: flex-start; }
+.bildtermin .tx { width: 116mm; }
+.bildtermin h1 { font-family: "Bree"; font-size: 22pt; line-height: 1.12; text-transform: uppercase; margin-bottom: 4.44mm; }
+.bildtermin p { font-weight: 500; font-size: 12pt; line-height: 1.55; margin: 0 0 3.94mm; }
+.bildtermin .adr b { display: block; font-weight: 700; }
+.bildtermin .qr { width: 40mm; height: 40mm; background: var(--weiss); box-sizing: border-box; padding: 3.9mm; flex: none; }
+.thema .zbox.gross .vt { width: 76mm; }
+.thema .zbox.gross .sp.r .vt { width: 60mm; }

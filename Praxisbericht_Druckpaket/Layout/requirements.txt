@@ -1,0 +1,11 @@
+# Python-Pakete für Layout/build.py (Versionen des Stands, mit dem die Vorlage abgeglichen wurde)
+weasyprint==70.0
+pydyf==0.13.0
+pyphen==0.18.1
+tinycss2==1.5.1
+tinyhtml5==2.1.0
+fonttools==4.69.1
+pillow==13.0.0
+pikepdf==10.18.2
+segno==1.6.6
+pymupdf==2.2

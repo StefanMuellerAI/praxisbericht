@@ -1,0 +1,69 @@
+PRAXISBERICHT "9 + BONUS HÄSSLICHE WAHRHEITEN" – DRUCKPAKET
+Stand: 26.11.2026 · StefanAI Solutions GmbH · info@stefanai.de
+
+
+INHALT
+
+  Praxisbericht_Printausgabe_A4_28-Seiten_CMYK_3mm-Beschnitt.pdf
+      Druck-PDF. Im Zweifel ist dieses PDF maßgeblich.
+
+  Praxisbericht_Printausgabe.idml
+      Offene Layoutdatei im InDesign-Austauschformat (IDML).
+      Lässt sich in Adobe InDesign ab CS5.5 öffnen; auch Affinity Publisher 2
+      und QuarkXPress lesen IDML.
+
+  Links/
+      Die fünf Bilder in CMYK (FOGRA39), so wie sie im Layout stehen.
+
+  Document fonts/
+      Bree Serif (Regular) und Montserrat (Regular, Medium, SemiBold, Bold).
+      Beide Schriften stehen unter der SIL Open Font License, die Lizenztexte liegen bei.
+
+  Logo/
+      Original-Signet als SVG und PDF.
+
+
+DRUCKDATEN
+
+  Endformat        210 x 297 mm (DIN A4 hoch), 28 Seiten, Rückendrahtheftung
+  Beschnitt        3 mm umlaufend, keine Schnittmarken im PDF
+  Farbe            nur CMYK, Ausgabebedingung FOGRA39 (ISO Coated v2)
+  Farbauftrag      Bilder höchstens 300 %, Tiefschwarz-Flächen 230 %
+  Schriften        im PDF eingebettet
+  Transparenzen    keine
+
+
+FARBFELDER (C / M / Y / K in Prozent)
+
+  StefanAI Pink            0 / 100 /  15 /   0
+  StefanAI Tiefschwarz    50 /  40 /  40 / 100   (große Flächen)
+  Schwarz                  0 /   0 /   0 / 100   (Text)
+  StefanAI Petrol         86 /  45 /  38 /  45
+  StefanAI Gelb            0 /   8 / 100 /   0
+  StefanAI Türkis         65 /   0 /  20 /   0
+  Grau                     70, 55, 35, 15 und 6 % Schwarz
+
+
+HINWEISE ZUR IDML-DATEI
+
+  - Die Datei wurde aus dem Druck-PDF erzeugt und technisch geprüft (Aufbau, Verweise,
+    Lage aller Rahmen). Sie wurde nicht in InDesign testgeöffnet. Bitte nach dem Öffnen
+    einmal gegen das PDF vergleichen.
+  - Jeder Absatz steht in einem eigenen Textrahmen mit bearbeitbarem Text.
+    Die Rahmen sind nicht miteinander verkettet.
+  - Ebenen: "Flaechen und Grafik", "Bilder", "Text".
+  - Die Bilder sind verknüpft, nicht eingebettet. Meldet InDesign fehlende Verknüpfungen:
+    Bedienfeld "Verknüpfungen" > "Erneut mit Ordner verknüpfen" > Ordner "Links" wählen.
+  - Lädt InDesign die Schriften nicht von selbst, bitte die Dateien aus "Document fonts"
+    installieren. Die Montserrat-Schnitte sind genau die, mit denen das PDF gesetzt wurde.
+    Mit einer anderen Montserrat-Version können Zeilen leicht anders umbrechen.
+  - Den Zeilenumbruch im Fließtext setzt InDesign selbst. Einzelne Zeilen können deshalb
+    anders umbrechen als im PDF.
+  - Logo, QR-Code und Infografiken sind Vektorpfade.
+    Der QR-Code führt auf https://calendly.com/stefanai/erstgespraech
+
+
+NOCH OFFEN: PLATZHALTER IM TEXT
+
+  Seite 17   Wahrheit 07, Abschnitt "Die Lösung"
+  Seite 19   Wahrheit 08, Abschnitt "Die Lösung"

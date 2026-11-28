@@ -1,0 +1,24 @@
+# Trennliste für den Fließtext des Praxisberichts
+#
+# Im Fließtext wird ausschließlich an den hier eingetragenen Stellen getrennt (keine Trennautomatik,
+# weil die verfügbaren Trennwörterbücher im Deutschen Fehler machen, z. B. "Mita-rbeitenden").
+# Ein Wort pro Zeile, mögliche Trennstellen mit Bindestrich markieren. Groß-/Kleinschreibung und
+# Beugungsform müssen genau so im Text vorkommen. Zeilen mit # sind Kommentare.
+#
+# Getrennt wird nur, wenn das Wort am Zeilenende sonst nicht mehr passt.
+
+Mit-arbei-tenden
+Experi-menten
+systema-tisieren
+Start-impuls
+erwor-bene
+unge-ordnet
+zweit-rangig
+Führungsrou-tine
+wahrschein-lich
+Fehlbewer-tung
+mess-baren
+Selbstwegrationa-lisierung
+minder-wertige
+Ausschrei-bungen
+Doku-men-tation

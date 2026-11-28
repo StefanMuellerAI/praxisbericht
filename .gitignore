@@ -1,0 +1,7 @@
+# Python-Umgebung für den Build (lässt sich aus Layout/requirements.txt neu anlegen)
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
