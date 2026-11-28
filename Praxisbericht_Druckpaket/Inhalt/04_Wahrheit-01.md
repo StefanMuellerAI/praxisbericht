@@ -1,6 +1,6 @@
 <!-- Seite 4–5 · Wahrheit 01 -->
 
-# Ohne eigene IT wird das nichts!
+# KI-Software / führt zu Insolvenz
 
 - Vorlage: Kapitel
 - Nummer: 01

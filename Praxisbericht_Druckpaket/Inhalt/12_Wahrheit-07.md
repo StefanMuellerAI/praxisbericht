@@ -1,6 +1,6 @@
 <!-- Seite 18–19 · Wahrheit 07. Unter "Die Lösung" steht noch ein Platzhalter: die Zeile, die mit "PLATZHALTER:" beginnt, durch den fertigen Text ersetzen. -->
 
-# Konkrete Versprechen sind nicht seriös!
+# KI-Nutzung / überholt sich
 
 - Vorlage: Kapitel
 - Nummer: 07

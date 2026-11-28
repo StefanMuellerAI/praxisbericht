@@ -1,6 +1,6 @@
 <!-- Seite 8–9 · Wahrheit 03 -->
 
-# Jetzt gerade kostet KI Sie mehr Zeit, statt weniger.
+# KI generiert / mehr Überstunden
 
 - Vorlage: Kapitel
 - Nummer: 03

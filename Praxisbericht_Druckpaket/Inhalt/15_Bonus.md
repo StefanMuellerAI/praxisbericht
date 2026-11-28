@@ -1,6 +1,6 @@
 <!-- Seite 24–25 · Bonus-Kapitel (gelbe Auftaktseite) -->
 
-# Die vollkommen falsche Frage!
+# KI-Adaption gelingt durch Druck
 
 - Vorlage: Kapitel
 - Nummer: Bonus

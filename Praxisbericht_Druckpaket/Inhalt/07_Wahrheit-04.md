@@ -1,6 +1,6 @@
 <!-- Seite 10–11 · Wahrheit 04 -->
 
-# Ein Seminar allein verändert nichts!
+# KI-Seminare bringen absolut nichts
 
 - Vorlage: Kapitel
 - Nummer: 04

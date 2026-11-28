@@ -1,6 +1,6 @@
 <!-- Seite 16–17 · Wahrheit 06 -->
 
-# Schatten-KI ist längst da!
+# KI kennt die Geschäftsgeheimnisse
 
 - Vorlage: Kapitel
 - Nummer: 06

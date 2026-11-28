@@ -1,6 +1,6 @@
 <!-- Seite 12–13 · Wahrheit 05 -->
 
-# Der Geist ist aus der Flasche!
+# KI raubt die Aufmerksamkeit
 
 - Vorlage: Kapitel
 - Nummer: 05

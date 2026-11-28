@@ -1,6 +1,6 @@
 <!-- Seite 22–23 · Wahrheit 09 -->
 
-# Die KI-Blase wird platzen!
+# KI macht / wirklich dumm
 
 - Vorlage: Kapitel
 - Nummer: 09

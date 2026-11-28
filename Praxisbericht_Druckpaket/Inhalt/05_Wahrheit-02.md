@@ -1,6 +1,6 @@
 <!-- Seite 6–7 · Wahrheit 02 -->
 
-# Ja, KI macht abhängig. Das ist das Geschäftsmodell.
+# KI bringt absolute Abhängigkeit
 
 - Vorlage: Kapitel
 - Nummer: 02

@@ -1,6 +1,6 @@
 <!-- Seite 20–21 · Wahrheit 08. Unter "Die Lösung" steht noch ein Platzhalter: die Zeile, die mit "PLATZHALTER:" beginnt, durch den fertigen Text ersetzen. -->
 
-# Ausgerollt heißt nicht gekonnt!
+# KI-Souveränität / gibt es nicht
 
 - Vorlage: Kapitel
 - Nummer: 08

@@ -666,7 +666,7 @@ def v_kapitel(doc, ctx):
     check = doc.teil("selbstcheck")
     termin = doc.teil("termin")
     rest = [t for t in doc.teile if t not in (blick, zit, einstieg, check, termin)]
-    lesezeichen = (f"{nummer} · " if nummer else "") + doc.titel
+    lesezeichen = (f"{nummer} · " if nummer else "") + re.sub(r"\s+/\s+", " ", doc.titel)   # „ / “ im Titel = Zeilenumbruch, im Lesezeichen Leerzeichen
     # Einstieg auf der Auftaktseite (links unter der Überschrift) oder auf der Textseite: Vorgabe aus 00_Allgemein.md, je Kapitel überschreibbar
     einstieg_links = norm(doc.kv.get("einstieg", ctx["kapitel_einstieg"])) in ("auftaktseite", "links")
     zustand = {}
@@ -694,7 +694,7 @@ def v_kapitel(doc, ctx):
         kdach = f'<div class="kdach{wort}">{esc(dach)}</div>' if dach else ""
         return seite(n, "auftakt " + ("gelb" if gelb else "dunkel"), f'''
 {kdach}<div class="num{wort}">{esc(nummer)}</div>
-<div class="h1w"><h1 class="{"lang" if fit.get("lang") else ""}">{esc(doc.titel)}</h1>{messpunkt(n, "h1")}{links}</div>
+<div class="h1w"><h1 class="{"lang" if fit.get("lang") else ""}">{kurz(doc.titel)}</h1>{messpunkt(n, "h1")}{links}</div>
 {dia}{z}
 {fuss(ctx, n, nur_nr=True)}''', lesezeichen)
 
