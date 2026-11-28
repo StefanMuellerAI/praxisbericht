@@ -5,15 +5,6 @@
 - Vorlage: Kapitel
 - Nummer: 08
 
-## Auf einen Blick
-
-- Grafik: Ferrari-und-Fahrrad
-- Zeile 1 Kästen: Ferrari | zum Bäcker
-- Zeile 1 Hinweis: geht
-- Zeile 2 Kästen: Fahrrad | zum Bäcker
-- Zeile 2 Hinweis: geht auch
-- Bildunterschrift: Ausgerollt ist ein Tool schnell. Ob jemand damit umgehen kann, ist eine andere Frage.
-
 ## Zitat
 
 Sie können auch mit einem Ferrari zum Bäcker fahren.

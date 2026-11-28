@@ -1,4 +1,4 @@
-<!-- Seite 28 · Zahlen, Daten, Fakten. Jeder Block "## Zahl" ergibt eine Zeile. "Quelle" ist die Nummer der Fußnote unter "## Quellen". -->
+<!-- Seite 29 · Zahlen, Daten, Fakten. Jeder Block "## Zahl" ergibt eine Zeile. "Quelle" ist die Nummer der Fußnote unter "## Quellen". -->
 
 # Das Rausschmeißer-ZDF
 
@@ -46,7 +46,7 @@ Fünf Zahlen zum Schluss. Sie stammen aus fünf verschiedenen Befragungen und sa
 
 ## Fazit
 
-- Kernaussage: Fünf Zahlen, eine Richtung: erst die Strategie, dann das Tool. Wie Sie zu Ihrer kommen, steht rechts.
+- Kernaussage: Fünf Zahlen, eine Richtung: erst die Strategie, dann das Tool. Wie Sie zu Ihrer kommen, steht auf der nächsten Seite.
 
 ## Quellen
 

@@ -77,12 +77,21 @@ strong, b { font-weight: 700; }
 /* ---------- Vorbemerkung ---------- */
 .vorbem h1 { position: absolute; left: 22mm; top: 31mm; font-family: "Bree"; font-size: 32pt; line-height: 1.12; }
 .vorbem .satz { position: absolute; left: 22mm; top: 53.73mm; width: 166mm; display: flex; }
-.vorbem .rand { width: 40mm; flex: none; padding-top: 3.5pt; }
+.vorbem .rand { width: 40mm; flex: none; padding-top: 1.9pt; }
 .vorbem .rand .lab { font-size: 8pt; line-height: 1.5; letter-spacing: 0.16em; color: var(--k55); }
 .vorbem .rand .wert { font-size: 8.4pt; line-height: 1.45; margin-top: -0.09mm; }
-.vorbem .text { width: 126mm; }
+.vorbem .text { width: 126mm; font-size: 10pt; line-height: 15pt; }
 .text p, .absatz p { margin: 0 0 0.83em; hyphens: manual; }
 .text p:last-child, .absatz p:last-child { margin-bottom: 0; }
+.text ul { margin: 0 0 0.83em; padding: 0; list-style: none; }
+.text p + ul { margin-top: -0.5em; }
+.text li { position: relative; padding-left: 4.2mm; }
+.text li::before { content: "–"; position: absolute; left: 0; color: var(--pink); font-weight: 700; }
+.vorbem .randtermin { position: absolute; left: 22mm; bottom: 30mm; width: 32mm; box-sizing: border-box; background: var(--k6); padding: 3mm; }
+.randtermin .qr { width: 26mm; height: 26mm; background: var(--weiss); box-sizing: border-box; padding: 2.2mm; }
+.randtermin .rt1 { font-weight: 700; font-size: 7.4pt; line-height: 1.3; margin-top: 2.4mm; }
+.randtermin .rt2 { font-weight: 600; font-size: 6.6pt; line-height: 1.35; margin-top: 0.8mm; }
+.randtermin .rt3 { font-size: 6pt; line-height: 1.35; margin-top: 1mm; color: var(--k70); }
 .terminbox { background: var(--k6); margin-top: 5mm; height: 35mm; box-sizing: border-box; padding: 4mm 5mm; display: flex; }
 .terminbox .qr { width: 27mm; height: 27mm; background: var(--weiss); box-sizing: border-box; padding: 2.65mm; flex: none; }
 .qr svg { display: block; width: 100%; height: 100%; }
@@ -131,6 +140,9 @@ strong, b { font-weight: 700; }
 /* ---------- Kapitel: Auftaktseite ---------- */
 .auftakt .num { position: absolute; left: 19.5mm; top: 14mm; font-family: "Bree"; font-size: 190pt; line-height: 1; color: var(--pink); white-space: nowrap; }
 .auftakt .num.wort { left: 20.5mm; top: 29.15mm; font-size: 104pt; color: var(--k100); }
+.auftakt .kdach { position: absolute; left: 22mm; top: 17.03mm; font-family: "Bree"; font-size: 22pt; line-height: 1; text-transform: uppercase; color: var(--pink); white-space: nowrap; }
+.auftakt .kdach.wort { top: 24mm; }
+.auftakt.gelb .kdach { color: var(--k100); }
 .auftakt.dunkel .num.wort { color: var(--pink); }
 .auftakt .h1w { position: absolute; left: 22mm; top: 86mm; width: 166mm; }
 .auftakt h1 { font-family: "Bree"; font-size: 42pt; line-height: 1.12; text-transform: uppercase; }

@@ -5,17 +5,6 @@
 - Vorlage: Kapitel
 - Nummer: 04
 
-## Auf einen Blick
-
-- Grafik: Seminar-Kurve
-- Punkt 1: Konkrete Aufgabe
-- Punkt 2: Berichtstermin
-- Punkt 3: Austausch
-- Punkt 4: Ansprechperson
-- Kurve: Wissen ohne Anschluss verblasst
-- Achse links: Seminar
-- Achse rechts: 4–6 Wochen später
-
 ## Zitat
 
 Was bleibt, ist eine Rechnung und die Erinnerung, dass es beeindruckend war.

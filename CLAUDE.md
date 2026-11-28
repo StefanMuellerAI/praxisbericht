@@ -55,9 +55,14 @@ Fehlt `.venv`: `uv venv .venv --python 3.12 && uv pip install --python .venv/bin
 - Jede Markdown-Datei nennt in `- Vorlage:` ihren Seitentyp: Allgemein, Titelseite, Vorbemerkung, Zahlenseite, Kapitel (Auftakt + Textseite),
   Auftaktseite (nur die dunkle Seite), Bild-Termin (Foto mit CTA), Themenseite, Abschluss, Bildseite, Team, Rückseite.
   Reihenfolge im Heft = Sortierung der Dateinamen. Kapitel beginnen auf einer linken Seite; neue Seiten deshalb paarweise einfügen.
+- Kapitel-Auftakt: Über der Nummer steht die Dachzeile aus `00_Allgemein.md` (`Kapitel-Dachzeile`, derzeit „Hässliche Wahrheit“);
+  ein Kapitel kann sie mit `- Dachzeile:` überschreiben (Bonus) oder weglassen (Halbzeit).
+- Vorbemerkung: Fließtext mit Aufzählungen, wegen der Länge in 10 pt gesetzt. `- Platz: Rand` im Baustein Termin setzt den QR-Code klein in die Randspalte.
+  Das Foto mit Zitat (Bildseite) steht auf Seite 3 direkt daneben; die Zahlenseiten stehen hinten nebeneinander (S. 28/29).
 - Selbstcheck: `## Selbstcheck` in einem Kapitel setzt unten auf der Textseite einen Kasten zum Ankreuzen; das Notizfeld füllt nur noch
   den Platz darüber. Die Auswertung steht auf der Abschluss-Seite (`## Auswertung`).
-- Infografiken „Auf einen Blick“: Die Datei nennt `- Grafik: <Name>` und liefert nur Beschriftungen. Form und Farben stehen in build.py
+- Infografiken „Auf einen Blick“: seit 28.11.2026 auf Wunsch des Nutzers von den zehn Kapitelseiten entfernt (er überlegt sich etwas Neues);
+  nur die Halbzeit-Seite hat noch eine. Die Bausteine bleiben in der Vorlage: Die Datei nennt `- Grafik: <Name>` und liefert nur Beschriftungen. Form und Farben stehen in build.py
   (`g_*`-Funktionen, `KETTEN`) und stil.css (`.dia.*`). Neue Grafik = neue `g_`-Funktion plus CSS, in `GRAFIKEN` eintragen.
 - Silbentrennung nur über `Layout/trennungen.txt` (weiche Trennstellen). Die Trennautomatik bleibt aus, weil das deutsche
   pyphen-Wörterbuch Fehler macht („Mita-rbeitenden“). Wörter mit Bindestrich bleiben im Fließtext zusammen.
@@ -76,3 +81,4 @@ Im Druck-PDF dürfen keine Links und kein RGB landen; `pruefe_pdf` kontrolliert 
 - Platzhalter in Wahrheit 07 und 08 (Abschnitt „Die Lösung“).
 - Vier Seiten sind unbestätigte Entwürfe (Halbzeit S. 14/15, Kundenbeispiele S. 26, Ausblick S. 27); der Build listet sie.
 - Die IDML-Datei entspricht dem Stand vom 26.11.2026 und wird vom Build nicht aktualisiert.
+- Nach jeder Änderung an build.py alle Seiten ansehen, nicht nur die betroffenen: Der Build merkt nicht, wenn auf einer Seite Inhalt fehlt.

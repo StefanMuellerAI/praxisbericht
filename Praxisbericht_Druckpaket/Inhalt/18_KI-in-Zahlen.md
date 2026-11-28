@@ -1,4 +1,4 @@
-<!-- Seite 3 · KI in Zahlen. Jeder Block "## Zahl" ergibt eine Zeile. "Quelle" ist die Nummer der Fußnote unter "## Quellen". -->
+<!-- Seite 28 · KI in Zahlen. Jeder Block "## Zahl" ergibt eine Zeile. "Quelle" ist die Nummer der Fußnote unter "## Quellen". -->
 
 # KI in Zahlen
 

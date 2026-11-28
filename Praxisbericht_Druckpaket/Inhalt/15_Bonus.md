@@ -4,16 +4,8 @@
 
 - Vorlage: Kapitel
 - Nummer: Bonus
+- Dachzeile: Hässliche Wahrheit
 - Farbe: Gelb
-
-## Auf einen Blick
-
-- Grafik: Vier-Felder
-- Feld 1: Tools | KI-Tool anschaffen
-- Feld 2: Anforderung | Aufgaben stellen, die ohne KI nicht zu bewältigen sind
-- Feld 3: Qualität | Arbeitsergebnis in Qualität und Umfang definieren
-- Feld 4: Enablement | Seminare, Sprechstunden, Updates
-- Hervorgehoben: 2
 
 ## Zitat
 

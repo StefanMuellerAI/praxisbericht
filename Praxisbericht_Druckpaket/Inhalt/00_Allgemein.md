@@ -3,7 +3,8 @@
 # Allgemeine Angaben
 
 - Vorlage: Allgemein
-- Kopfzeile: Neun hässliche Wahrheiten aus drei Jahren KI-Beratung und Schulung
+- Kopfzeile: 9 hässliche Wahrheiten aus drei Jahren KI-Beratung und Schulung
 - Fußzeile: StefanAI Solutions GmbH
-- PDF-Titel: Neun hässliche Wahrheiten aus drei Jahren KI-Beratung und Schulung
+- PDF-Titel: 9 hässliche Wahrheiten aus drei Jahren KI-Beratung und Schulung
+- Kapitel-Dachzeile: Hässliche Wahrheit
 - PDF-Autor: Stefan Müller, StefanAI Solutions GmbH

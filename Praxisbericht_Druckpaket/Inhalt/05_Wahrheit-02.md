@@ -5,16 +5,6 @@
 - Vorlage: Kapitel
 - Nummer: 02
 
-## Auf einen Blick
-
-- Grafik: Werkzeug-Ketten
-- Zeile 1: KI ist das / Werkzeug
-- Zeile 1 Kästen: Aufgabe | Chatbot | Ergebnis
-- Zeile 1 Hinweis: bei jeder / Aufgabe wieder
-- Zeile 2: KI baut das / Werkzeug
-- Zeile 2 Kästen: KI | Werkzeug | Ergebnis
-- Zeile 2 Hinweis: läuft danach / ohne KI
-
 ## Zitat
 
 Lassen Sie die KI also das Werkzeug bauen, statt sie selbst zum Werkzeug zu machen.

@@ -5,16 +5,6 @@
 - Vorlage: Kapitel
 - Nummer: 06
 
-## Auf einen Blick
-
-- Grafik: Schatten-Kette
-- Kasten 1: Firmendatei
-- Kasten 2: Privat-Mail
-- Kasten 3: ChatGPT, / Gemini / oder Claude
-- Kasten 4: zurück im / Firmenkonto
-- Klammer: außerhalb der geregelten Unternehmens-IT
-- Bildunterschrift: Schatten-KI: jede Nutzung ohne Richtlinie, Protokoll und Schulung.
-
 ## Zitat
 
 Nicht KI ist das Problem, sondern der unbeschwerte und kaum nachvollziehbare Nutzungsstil.

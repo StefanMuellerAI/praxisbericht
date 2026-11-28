@@ -5,14 +5,6 @@
 - Vorlage: Kapitel
 - Nummer: 09
 
-## Auf einen Blick
-
-- Grafik: Hype-Kurve
-- Gipfel: kurzfristig überschätzt
-- Tal: Korrektur
-- Anstieg: langfristig unterschätzt
-- Achse: Erwartung an KI im Zeitverlauf
-
 ## Zitat
 
 Das Platzen der KI-Blase ist kein Ende – es ist die Inventur vor der eigentlichen Wertschöpfung.

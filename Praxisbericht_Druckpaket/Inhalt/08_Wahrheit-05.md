@@ -5,17 +5,6 @@
 - Vorlage: Kapitel
 - Nummer: 05
 
-## Auf einen Blick
-
-- Grafik: Filter
-- Eingang 1: Mitarbeitende
-- Eingang 2: Kunden
-- Eingang 3: Dienstleister
-- Mitte: Jemand sortiert / das Rauschen
-- Ausgang 1: betrifft uns
-- Ausgang 2: betrifft uns nicht
-- Bildunterschrift: Das Thema kommt ohnehin an. Entscheiden können Sie nur, ob geordnet oder ungeordnet.
-
 ## Zitat
 
 Bremsen ist keine Option, die Ihnen zur Verfügung steht.

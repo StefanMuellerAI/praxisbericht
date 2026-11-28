@@ -15,10 +15,10 @@ Diese Datei wird nicht gedruckt (alles, was mit `_` beginnt, überspringt der Bu
 
 | Datei | Seite |
 |---|---|
-| `00_Allgemein.md` | keine eigene Seite: Kopfzeile, Fußzeile, PDF-Titel |
+| `00_Allgemein.md` | keine eigene Seite: Kopfzeile, Fußzeile, PDF-Titel, Dachzeile der Kapitel |
 | `01_Titelseite.md` | 1 |
 | `02_Vorbemerkung.md` | 2 |
-| `03_KI-in-Zahlen.md` | 3 |
+| `03_Bildseite-Zitat.md` | 3 (Foto mit Zitat, direkt neben der Vorbemerkung) |
 | `04_Wahrheit-01.md` bis `08_Wahrheit-05.md` | 4–13, je eine Doppelseite |
 | `09_Halbzeit-Abstand.md` | 14 |
 | `10_Halbzeit-Termin.md` | 15 (Foto mit Termin) |
@@ -26,9 +26,9 @@ Diese Datei wird nicht gedruckt (alles, was mit `_` beginnt, überspringt der Bu
 | `15_Bonus.md` | 24–25 |
 | `16_Was-moeglich-ist.md` | 26 (Kundenbeispiele) |
 | `17_Ausblick.md` | 27 (Zukunftsthemen) |
-| `18_Rausschmeisser-ZDF.md` | 28 |
-| `19_Wie-es-weitergeht.md` | 29 (Auswertung Selbstcheck, Erstgespräch) |
-| `20_Bildseite-Zitat.md` | 30 |
+| `18_KI-in-Zahlen.md` | 28 |
+| `19_Rausschmeisser-ZDF.md` | 29 |
+| `20_Wie-es-weitergeht.md` | 30 (Auswertung Selbstcheck, Erstgespräch) |
 | `21_Ueber-uns.md` | 31 |
 | `22_Rueckseite.md` | 32 |
 
@@ -38,6 +38,7 @@ Die Reihenfolge im Heft folgt der Nummer am Anfang des Dateinamens.
 
 - **Absatz:** Leerzeile dazwischen. Ein einfacher Zeilenumbruch (Enter) ergibt auch im Druck eine neue Zeile.
 - **Fett:** `**so**`.
+- **Aufzählung:** Zeilen, die mit `- ` beginnen, werden im Fließtext zu Aufzählungspunkten (Vorbemerkung, Abschlussseite).
 - **Zeilen mit `- Schlüssel: Wert`:** nur den Text hinter dem Doppelpunkt ändern, den Schlüssel stehen lassen.
 - **Überschriften mit `##`** sind feste Bausteine der Vorlage (z. B. `## Zitat`, `## Einstieg`, `## Auf einen Blick`). Bitte nicht umbenennen, nur den Text darunter ändern.
 - **In Kapiteln** wird jede `##`-Überschrift nach `## Einstieg` zu einem Abschnitt mit Randtitel. „Die unbequeme Wahrheit“ erscheint pink, „Die Lösung“ petrol, alles andere neutral (wie „Positiver Nebeneffekt“ im Bonus-Kapitel). Sie können Abschnitte ergänzen oder weglassen.
@@ -50,7 +51,8 @@ Die Reihenfolge im Heft folgt der Nummer am Anfang des Dateinamens.
 
 ## Das macht die Vorlage von selbst
 
-- Kapitelüberschriften, „Auf einen Blick“ und Randtitel werden in Großbuchstaben gesetzt. Schreiben Sie normal.
+- Kapitelüberschriften und Randtitel werden in Großbuchstaben gesetzt. Schreiben Sie normal.
+- Über der Kapitelnummer steht „Hässliche Wahrheit“. Den Wortlaut ändern Sie in `00_Allgemein.md` in der Zeile `Kapitel-Dachzeile`.
 - Zitate bekommen ihre Anführungszeichen automatisch.
 - Zu lange Kapitelüberschriften werden eine Stufe kleiner gesetzt.
 - Das Notizfeld auf den Textseiten füllt den freien Platz (höchstens sechs Linien) und entfällt, wenn kein Platz bleibt.
@@ -66,5 +68,5 @@ Die Reihenfolge im Heft folgt der Nummer am Anfang des Dateinamens.
 - **Neues Kapitel:** eine Kapiteldatei kopieren, Nummer im Dateinamen und in der Zeile `Nummer` anpassen.
 - **Bilder** liegen im Ordner `Links` (CMYK-JPEG). Neuer Dateiname: in der jeweiligen Zeile `Bild` bzw. `Person` eintragen.
   Für den Download darf zusätzlich ein RGB-Original aus dem Ordner `Bilder` stehen: `- Bild (Download): Dateiname`. Ein neues Druckbild wandelt Claude aus dem Original um.
-- **Grafiken „Auf einen Blick“:** Die Beschriftungen ändern Sie hier. Eine ganz andere Grafik baut Claude auf Zuruf in die Vorlage ein.
+- **Grafiken „Auf einen Blick“:** Auf den Kapitelseiten stehen derzeit keine. Ein Baustein `## Auf einen Blick` mit `- Grafik: Name` setzt wieder eine; neue Grafiken baut Claude auf Zuruf in die Vorlage ein.
 - **Silbentrennung:** Getrennt wird nur an den Stellen aus `Layout/trennungen.txt`. Claude ergänzt die Liste beim Bauen, wenn eine Zeile unruhig wirkt.

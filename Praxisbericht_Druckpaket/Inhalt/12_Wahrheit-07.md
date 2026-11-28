@@ -5,17 +5,6 @@
 - Vorlage: Kapitel
 - Nummer: 07
 
-## Auf einen Blick
-
-- Grafik: Richtung-und-Zahl
-- Zeile 1: Die / Richtung
-- Zeile 1 Kästen: Mehr Umsatz | Weniger Kosten
-- Zeile 1 Hinweis: kann eingehalten / werden
-- Zeile 2: Die / Zahl
-- Zeile 2 Kästen: x % produktiver | x Euro gespart
-- Zeile 2 Hinweis: nicht seriös
-- Bildunterschrift: Langfristige Studien, die die Wirkung in Euro und Dollar messen, fehlen noch.
-
 ## Zitat
 
 Es fehlen langfristige Studien, die die Wirkung in Euro und Dollar messen.

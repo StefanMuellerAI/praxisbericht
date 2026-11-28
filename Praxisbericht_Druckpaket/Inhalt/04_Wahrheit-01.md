@@ -5,15 +5,6 @@
 - Vorlage: Kapitel
 - Nummer: 01
 
-## Auf einen Blick
-
-- Grafik: Treppe
-- Stufe 1: Experiment
-- Stufe 2: Kleinstprototyp
-- Stufe 3: Wer steuert / und wartet?
-- Stufe 4: Eigene Software / im Betrieb
-- Bildunterschrift: Ohne Erfahrung aus Entwicklung und Betrieb bleibt es bei den ersten beiden Stufen.
-
 ## Zitat
 
 Wer sich freiwillig nebenbei kümmert, wird das nicht auffangen.

@@ -127,7 +127,7 @@ def lies_md(pfad):
             schliesse()
             m = KV.match(z)
             akt.kv[norm(m.group(1))] = m.group(2).strip()
-            akt.folge.append(("kv", norm(m.group(1)), m.group(2).strip()))
+            akt.folge.append(("kv", norm(m.group(1)), m.group(2).strip(), re.sub(r"^[-*]\s+", "", z)))
         elif re.match(r"^\d+[.)]\s+", z):
             schliesse()
             m = re.match(r"^(\d+)[.)]\s+(.*)$", z)
@@ -157,6 +157,7 @@ def fassungsschluessel(block):
 # --------------------------------------------------------------------------- Text -> HTML
 
 def esc(s):
+    s = s.replace("\u2011", "-").replace("\u2010", "-")      # geschützter Bindestrich aus kopierten Texten: fehlt in Montserrat
     return html.escape(s, quote=False).replace("&amp;nbsp;", "&nbsp;")
 
 
@@ -276,6 +277,25 @@ def klebe(s):
 def zitat(s):
     s = s.strip().strip("„“”\"»«").strip()
     return "„" + s + "“"
+
+
+def fluss(folge, fn=None):
+    """Absätze und Aufzählungen in der Reihenfolge der Datei. Angaben („- Schlüssel: Wert“) am Anfang werden übersprungen;
+    ein Listenpunkt mit Doppelpunkt, der erst nach dem Text kommt, gilt als normaler Aufzählungspunkt."""
+    fn = fn or spaltentext
+    out, liste, begonnen = "", [], False
+    for e in list(folge) + [("ende",)]:
+        if e[0] == "li" or (e[0] == "kv" and begonnen):
+            liste.append(f"<li>{fn(e[2] if e[0] == 'li' else e[3])}</li>")
+            begonnen = True
+            continue
+        if liste:
+            out += "<ul>" + "".join(liste) + "</ul>"
+            liste = []
+        if e[0] == "p":
+            out += f"<p>{fn(e[1])}</p>"
+            begonnen = True
+    return out
 
 
 def absaetze(liste, fn=spaltentext):
@@ -407,8 +427,12 @@ def v_vorbemerkung(doc, ctx):
     def render(n, fit):
         termin = doc.teil("termin")
         schluss = doc.teil("schluss")
-        box = ""
-        if termin:
+        box = am_rand = ""
+        if termin and norm(termin.kv.get("platz", "")) == "rand":      # kleiner Terminkasten unten in der Randspalte
+            am_rand = (f'<div class="randtermin">{qr(termin.kv["adresse"])}<div class="rt1">{esc(termin.kv.get("überschrift", ""))}</div>'
+                       f'<div class="rt2">{link(esc(termin.kv.get("adresse", "")), termin.kv.get("adresse", ""))}</div>'
+                       f'<div class="rt3">{esc(termin.kv.get("hinweis", ""))}</div></div>')
+        elif termin:
             box = f'<div class="terminbox">{qr(termin.kv["adresse"])}{terminbox(termin)}</div>'
         ende = f'<div class="schluss">{absaetze(schluss.absaetze)}</div>' if schluss else ""
         return seite(n, "vorbem", f'''
@@ -416,14 +440,15 @@ def v_vorbemerkung(doc, ctx):
 <h1>{esc(doc.titel)}</h1>
 <div class="satz">
   <div class="rand"><div class="lab sperr">Lesezeit</div><div class="wert">{esc(doc.kv.get("lesezeit", ""))}</div></div>
-  <div class="text">{absaetze(doc.absaetze)}{box}{ende}{messpunkt(n, "ende")}</div>
+  <div class="text">{fluss(doc.folge)}{box}{ende}{messpunkt(n, "ende")}</div>
 </div>
+{am_rand}
 {fuss(ctx, n)}''', doc.titel)
 
     def pruefe(n, mp):
         y = mp.get("ende")
-        if y and y > 272:
-            warne(f"Seite {n} ({doc.datei}): Text reicht bis {y:.0f} mm und läuft in die Fußzeile (Grenze 272 mm). Bitte kürzen.")
+        if y and y > 270:
+            warne(f"Seite {n} ({doc.datei}): Text reicht bis {y:.0f} mm, Platz ist bis 270 mm. Bitte um etwa {y - 270:.0f} mm kürzen.")
     return [dict(render=render, pruefe=pruefe)]
 
 
@@ -656,8 +681,10 @@ def v_kapitel(doc, ctx):
         if zit and zit.absaetze:
             z = f'<div class="zitat" id="m{n}-zitat">{fliess(klebe(zitat(" ".join(zit.absaetze))))}</div>'
         wort = "" if nummer.isdigit() else " wort"
+        dach = doc.kv.get("dachzeile", ctx["kapitel_dachzeile"] if nummer.isdigit() else "")
+        kdach = f'<div class="kdach{wort}">{esc(dach)}</div>' if dach else ""
         return seite(n, "auftakt " + ("gelb" if gelb else "dunkel"), f'''
-<div class="num{wort}">{esc(nummer)}</div>
+{kdach}<div class="num{wort}">{esc(nummer)}</div>
 <div class="h1w"><h1 class="{"lang" if fit.get("lang") else ""}">{esc(doc.titel)}</h1>{messpunkt(n, "h1")}</div>
 {dia}{z}
 {fuss(ctx, n, nur_nr=True)}''', lesezeichen)
@@ -717,22 +744,8 @@ def v_kapitel(doc, ctx):
 
 
 def v_abschluss(doc, ctx):
-    def inhalt(folge):
-        """Absätze und Aufzählungen in der Reihenfolge der Datei."""
-        out, liste = "", []
-        for eintrag in list(folge) + [("ende",)]:
-            if eintrag[0] == "li":
-                liste.append(f"<li>{fliess(eintrag[2])}</li>")
-                continue
-            if liste:
-                out += "<ul>" + "".join(liste) + "</ul>"
-                liste = []
-            if eintrag[0] == "p":
-                out += f"<p>{spaltentext(eintrag[1])}</p>"
-        return out
-
     def render(n, fit):
-        fluss = inhalt(doc.folge)
+        seitentext = fluss(doc.folge)
         gesetzt = None
         for i, t in enumerate(doc.teile):
             name = norm(t.titel)
@@ -740,22 +753,22 @@ def v_abschluss(doc, ctx):
             schritte = [(k, v) for k, v in t.kv.items() if k.startswith("schritt")]
             if name == "termin":
                 if t is not gesetzt:                         # Termin ohne Abschnitt davor: eigener Block
-                    fluss += (f'<div class="angebot"><div class="an-l"><p class="adr">{esc(t.kv.get("überschrift", ""))} '
+                    seitentext += (f'<div class="angebot"><div class="an-l"><p class="adr">{esc(t.kv.get("überschrift", ""))} '
                               f'<b>{link(esc(t.kv.get("adresse", "")), t.kv.get("adresse", ""))}</b></p></div>'
                               f'<div class="an-r">{qr(t.kv["adresse"])}</div></div>')
             elif schritte:
                 if t.kv.get("einleitung"):
-                    fluss += f'<p class="ueber">{fliess(t.kv["einleitung"])}</p>'
-                fluss += f'<div class="weg-lab sperr">{esc(t.titel)}</div><div class="weg">'
+                    seitentext += f'<p class="ueber">{fliess(t.kv["einleitung"])}</p>'
+                seitentext += f'<div class="weg-lab sperr">{esc(t.titel)}</div><div class="weg">'
                 for nr, (_, v) in enumerate(schritte, 1):
                     titel, text = teile(v, 2)[:2]
-                    fluss += (f'<div class="schritt"><div class="sn">{nr}</div><div class="stt">{kurz(titel)}</div>'
+                    seitentext += (f'<div class="schritt"><div class="sn">{nr}</div><div class="stt">{kurz(titel)}</div>'
                               f'<div class="stx">{kurz(text)}</div></div>')
-                fluss += "</div>"
+                seitentext += "</div>"
             elif name == "auswertung":                      # Stufen des Selbstchecks: "- 0–2: Text"
-                fluss += '<div class="stufen">' + "".join(
+                seitentext += '<div class="stufen">' + "".join(
                     f'<div class="stufe"><div class="sn">{esc(k)}</div><div class="stx">{fliess(v)}</div></div>' for k, v in t.kv.items())
-                fluss += "</div>" + inhalt(t.folge)
+                seitentext += "</div>" + fluss(t.folge)
             elif danach is not None and norm(danach.titel) == "termin":
                 # Termin steht direkt dahinter: Überschrift und Aufzählung über die volle Breite,
                 # die Absätze nach der Aufzählung und die Adresse links neben dem QR-Code
@@ -763,12 +776,12 @@ def v_abschluss(doc, ctx):
                 schnitt = max((i + 1 for i, e in enumerate(t.folge) if e[0] == "li"), default=0)
                 adresse = (f'<p class="adr">{esc(danach.kv.get("überschrift", ""))} '
                            f'<b>{link(esc(danach.kv.get("adresse", "")), danach.kv.get("adresse", ""))}</b></p>')
-                fluss += (f'<h2>{esc(t.titel)}</h2>{inhalt(t.folge[:schnitt])}<div class="angebot"><div class="an-l">'
-                          f'{inhalt(t.folge[schnitt:])}{adresse}</div><div class="an-r">{qr(danach.kv["adresse"])}</div></div>')
+                seitentext += (f'<h2>{esc(t.titel)}</h2>{fluss(t.folge[:schnitt])}<div class="angebot"><div class="an-l">'
+                          f'{fluss(t.folge[schnitt:])}{adresse}</div><div class="an-r">{qr(danach.kv["adresse"])}</div></div>')
             else:
-                fluss += f"<h2>{esc(t.titel)}</h2>{inhalt(t.folge)}"
+                seitentext += f"<h2>{esc(t.titel)}</h2>{fluss(t.folge)}"
         return seite(n, "abschluss pink", f'''
-<div class="satz"><h1>{esc(doc.titel)}</h1>{fluss}{messpunkt(n, "ende")}</div>
+<div class="satz"><h1>{esc(doc.titel)}</h1>{seitentext}{messpunkt(n, "ende")}</div>
 {fuss(ctx, n, nur_nr=True)}''', doc.titel)
 
     def pruefe(n, mp):
@@ -1117,6 +1130,7 @@ def baue(modus, dateien, zielordner):
     warnungen.clear()
     docs = [lies_md(p) for p in dateien]
     ctx = dict(kopfzeile="", fusszeile="", pdf_titel="Praxisbericht", pdf_autor="", notizfeld="Notizen", kreuztext="Trifft auf uns zu",
+               kapitel_dachzeile="",
                platzhalter=[], hinweise=[])
     entwuerfe = [f"{doc.datei}: {e}" for doc in docs for e in doc.entwuerfe]
     seiten = []
@@ -1130,6 +1144,7 @@ def baue(modus, dateien, zielordner):
             ctx["pdf_autor"] = doc.kv.get("pdf-autor", "")
             ctx["notizfeld"] = doc.kv.get("notizfeld", "Notizen")
             ctx["kreuztext"] = doc.kv.get("selbstcheck-kästchen", ctx["kreuztext"])
+            ctx["kapitel_dachzeile"] = doc.kv.get("kapitel-dachzeile", "")
             if norm(ctx["notizfeld"]) in ("aus", "nein", "ohne", "-"):
                 ctx["notizfeld"] = ""
         elif vorlage in VORLAGEN:

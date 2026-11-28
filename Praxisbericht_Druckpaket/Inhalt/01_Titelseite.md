@@ -11,5 +11,4 @@
 - Firma: StefanAI Solutions GmbH
 - Website: stefanai.de
 
-Was in Verkaufsgesprächen zu KI selten erwähnt wird.
-Und zehn Prüfpunkte, mit denen Sie Ihre Investition absichern.
+Was niemand wahrhaben will, aber leider offensichtlich ist.

@@ -1,31 +1,45 @@
-<!-- Seite 2 · Vorbemerkung -->
+<!-- Seite 2 · Vorbemerkung. Das Foto mit Zitat steht direkt daneben auf Seite 3 (03_Bildseite-Zitat.md). -->
 
 # Vorbemerkung
 
 - Vorlage: Vorbemerkung
 - Lesezeit: etwa zwanzig Minuten.
 
-Seit drei Jahren begleiten wir Unternehmen und öffentliche Einrichtungen bei der Einführung von KI. In Seminaren, in Beratungsprojekten und in der Entwicklung hausinterner Anwendungen.
+In vielen Softwareunternehmen in Deutschland sieht KI aktuell so aus:
 
-Jährlich arbeiten wir mit rund tausend Menschen in weit mehr als 120&nbsp;Organisationen, über alle Hierarchiestufen hinweg.
+- Erste Tools wie ChatGPT, Claude & Co. sind im Einsatz.
+- Es gab interne „KI-Initiativen“ oder ein, zwei Schulungen.
+- Trotzdem gibt es keinen klaren Plan, wie daraus messbarer Umsatz, Produktivität oder echte Produktvorteile entstehen sollen.
 
-Was uns in dieser Zeit immer wieder begegnet, ist: Der Abstand zwischen dem, was über KI erzählt wird, und dem, was in Unternehmen tatsächlich funktioniert, ist groß.
+Stattdessen herrscht ein Muster:
 
-Wenn Sie sich in den folgenden Punkten wiederfinden, liegt das nicht an Ihnen. Wie man KI in einem Betrieb einführt, lernt man nirgends. Die Anbieter erklären ihr Produkt, nicht Ihre Organisation. Die meisten, die zu uns kommen, haben dieselben Umwege genommen.
+- viel Hype, viele Einzelprojekte,
+- aber keine dokumentierte KI-Strategie,
+- und damit kein Überblick, welche Initiativen wirklich vorangetrieben werden sollten und was man sich besser spart.
 
-Dieses Dokument enthält neun Punkte (+&nbsp;Bonus), die wir in Beratungen mit Geschäftsführenden regelmäßig ansprechen, die aber in Verkaufsgesprächen von Agenturen und Consulting-Häusern selten vorkommen.
+Genau hier setzt dieser Praxisbericht an.
+Er zeigt in neun hässlichen Wahrheiten (+&nbsp;Bonus) aus realen Projekten mit Softwareunternehmen zwischen 50 und 150 Mitarbeitenden,
 
-Keiner dieser Punkte ist ein Argument gegen KI. Aber jeder von ihnen entscheidet mit, ob sich Ihre Investition am Ende rechnet oder verpufft.
+- warum KI-Einführung ohne klare Strategie fast zwangsläufig in teuren Experimenten endet,
+- wo typische Fehlinvestitionen in Tools, Seminare und Pilotprojekte entstehen,
+- und welche strategischen Entscheidungen auf Geschäftsführungs-Ebene jetzt nötig sind, damit KI überhaupt einen spürbaren Business-Effekt haben kann.
 
-Dieser Bericht zeigt, wo es typischerweise hakt. Was davon bei Ihnen zuerst drankommt, klären wir im Erstgespräch.
+Dieser Report ist kein Technik-Überblick und keine Tool-Liste.
+Er ist eine Entscheidungsgrundlage:
+
+- für Geschäftsführende und Bereichsverantwortliche in Softwareunternehmen,
+- die vom KI-Hype genervt sind,
+- und wissen wollen, ob sich weitere Investitionen lohnen – und wenn ja, wo genau.
+
+Wenn Sie beim Lesen merken, dass mehrere dieser Punkte auf Ihr Unternehmen zutreffen, liegt das Problem nicht in „zu wenig KI-Tools“.
+Dann fehlt eine saubere, umsetzbare KI-Strategie mit klarem Fahrplan.
+
+Wie ein solcher Strategieprozess in 1 bis 4 Wochen aussehen kann, inklusive Workshops, Einzelinterviews und minimaler Störung des Tagesgeschäfts, erfahren Sie am Ende dieses Berichts im Abschnitt zum unverbindlichen Erstgespräch.
 
 ## Termin
 
+- Platz: Rand
 - Überschrift: Hier geht es zum Termin:
 - Adresse: calendly.com/stefanai/erstgespraech
 - Hinweis: QR-Code scannen oder Adresse eingeben
 - Hinweis (Download): QR-Code scannen oder Adresse anklicken
-
-## Schluss
-
-Nun wünschen wir Ihnen viele neue Aha-Momente!

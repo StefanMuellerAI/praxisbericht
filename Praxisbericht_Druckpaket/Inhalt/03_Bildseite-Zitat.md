@@ -1,4 +1,4 @@
-<!-- Seite 30 · Ganzseitiges Foto mit Zitat. Das Bild liegt im Ordner "Links". -->
+<!-- Seite 3 · Ganzseitiges Foto mit Zitat. Das Bild liegt im Ordner "Links". -->
 
 # Bildseite mit Zitat
 
